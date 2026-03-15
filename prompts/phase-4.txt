@@ -1,0 +1,30 @@
+You are working on the Marketplace Explorer project — a web catalog for the wshobson/agents Claude Code plugin repository.
+
+PHASE 4 — Explorer & Search
+
+Read these files first:
+- claude.md
+- plans/phase-4.md
+- src/types/catalog.ts
+- src/lib/catalog.ts
+- src/app/page.tsx
+
+OBJECTIVE: Build the main explorer page with plugin grid, category filters, and text search.
+
+TASKS:
+1. Create src/components/PluginCard.tsx — displays plugin name, description, category badge, version
+2. Create src/components/PluginGrid.tsx — responsive grid layout for plugin cards
+3. Create src/components/CategoryFilter.tsx — filter by category with count badges
+4. Create src/components/SearchBar.tsx — text search filtering by name and description
+5. Update src/app/page.tsx — wire everything together: load catalog, render grid with search + filters
+6. Plugin cards should link to /plugin/[name]
+7. Handle empty/no-results state with helpful message
+8. Ensure responsive design (mobile, tablet, desktop)
+
+RULES:
+- Do NOT add cart buttons yet (Phase 6)
+- Do NOT modify the plugin detail page
+- Do NOT modify parser/ or catalog.json
+- Keep search client-side — no external search service
+
+COMPLETION: Check off all items in plans/phase-4.md checklist before finishing.

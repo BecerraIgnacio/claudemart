@@ -1,0 +1,38 @@
+You are working on the Marketplace Explorer project — a web catalog for the wshobson/agents Claude Code plugin repository.
+
+PHASE 6 — Cart & Install Script Generator
+
+Read these files first:
+- claude.md
+- plans/phase-6.md
+- src/types/catalog.ts
+- src/components/PluginCard.tsx
+- src/app/plugin/[name]/page.tsx
+- src/app/cart/page.tsx
+- src/components/Header.tsx
+
+OBJECTIVE: Implement the cart system with localStorage and generate Claude Code install scripts.
+
+TASKS:
+1. Create src/lib/cart.ts — cart state management using localStorage
+2. Create src/hooks/useCart.ts — React hook wrapping cart operations (add, remove, clear, getAll)
+3. Create src/components/CartButton.tsx — toggle add/remove from cart
+4. Create src/components/CartBadge.tsx — shows cart item count in header
+5. Create src/components/ScriptGenerator.tsx — generates the install script:
+   ```
+   /plugin marketplace add wshobson/agents
+   /plugin install <name>@claude-code-workflows
+   ```
+6. Add CartButton to PluginCard and plugin detail page
+7. Add CartBadge to Header
+8. Build cart page: list of selected plugins, ScriptGenerator, clear cart button, copy-to-clipboard
+9. Handle empty cart state
+10. Test localStorage persistence across reloads
+
+RULES:
+- Do NOT add server-side state or authentication
+- Do NOT modify parser/ or catalog.json
+- The first line of the generated script must always be: /plugin marketplace add wshobson/agents
+- Each subsequent line: /plugin install <plugin-name>@claude-code-workflows
+
+COMPLETION: Check off all items in plans/phase-6.md checklist before finishing.
