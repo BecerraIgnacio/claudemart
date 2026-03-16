@@ -36,6 +36,14 @@ yarn-error.log*
 # workspace (cloned repos)
 /workspace/
 
+# claude / dev scaffolding
+claude.md
+/docs/
+/plans/
+/prompts/
+/reference/
+/parser/
+
 # vercel
 .vercel
 
