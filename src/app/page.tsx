@@ -9,10 +9,10 @@ export default function Home() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900 sm:text-3xl">
+        <h1 className="text-2xl font-bold text-gray-100 sm:text-3xl">
           Marketplace Explorer
         </h1>
-        <p className="mt-2 text-gray-600">
+        <p className="mt-2 text-gray-400">
           Browse {metadata.pluginCount} plugins with {metadata.agentCount}{" "}
           agents, {metadata.skillCount} skills, and {metadata.commandCount}{" "}
           commands.

@@ -3,11 +3,11 @@ import CartBadge from "@/components/CartBadge";
 
 export default function Header() {
   return (
-    <header className="border-b border-gray-200 bg-white" role="banner">
+    <header className="border-b border-gray-800 bg-gray-900" role="banner">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 sm:py-4">
         <Link
           href="/"
-          className="text-base font-semibold text-gray-900 sm:text-lg"
+          className="text-base font-semibold text-gray-100 sm:text-lg"
           aria-label="Marketplace Explorer home"
         >
           Marketplace Explorer
@@ -15,7 +15,7 @@ export default function Header() {
         <nav className="flex items-center gap-4 sm:gap-6" aria-label="Main navigation">
           <Link
             href="/"
-            className="text-sm font-medium text-gray-600 transition-colors hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            className="text-sm font-medium text-gray-400 transition-colors hover:text-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
           >
             Home
           </Link>

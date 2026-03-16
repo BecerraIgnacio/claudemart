@@ -27,7 +27,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased flex min-h-screen flex-col bg-gray-50 font-[family-name:var(--font-geist-sans)]`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased flex min-h-screen flex-col bg-gray-950 text-gray-100 font-[family-name:var(--font-geist-sans)]`}
       >
         <a href="#main-content" className="skip-link">
           Skip to main content

@@ -12,9 +12,9 @@
   --color-brand-800: #1e40af;
   --color-brand-900: #1e3a8a;
 
-  --color-surface: #f9fafb;
-  --color-surface-alt: #ffffff;
-  --color-border: #e5e7eb;
+  --color-surface: #030712;
+  --color-surface-alt: #111827;
+  --color-border: #374151;
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;

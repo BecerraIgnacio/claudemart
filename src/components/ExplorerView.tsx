@@ -70,7 +70,7 @@ export default function ExplorerView({
         onChange={setSelectedCategory}
       />
       <div className="flex items-center justify-between">
-        <p className="text-sm text-gray-500" role="status" aria-live="polite">
+        <p className="text-sm text-gray-400" role="status" aria-live="polite">
           {filtered.length} plugin{filtered.length !== 1 && "s"}
         </p>
       </div>

@@ -23,10 +23,10 @@ export default function CartButton({
         toggleCart(pluginName);
       }}
       aria-label={inCart ? `Remove ${pluginName} from cart` : `Add ${pluginName} to cart`}
-      className={`rounded-md font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${sizeClasses} ${
+      className={`rounded-md font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${sizeClasses} ${
         inCart
-          ? "bg-red-50 text-red-600 hover:bg-red-100"
-          : "bg-blue-50 text-blue-600 hover:bg-blue-100"
+          ? "bg-red-900/30 text-red-400 hover:bg-red-900/50"
+          : "bg-blue-900/30 text-blue-400 hover:bg-blue-900/50"
       }`}
     >
       {inCart ? "Remove" : "Add to cart"}

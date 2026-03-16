@@ -20,9 +20,9 @@ export default function ScriptGenerator({
   }
 
   return (
-    <section className="rounded-lg border border-gray-200 bg-gray-50 p-5" aria-label="Install script">
+    <section className="rounded-lg border border-gray-800 bg-gray-900 p-5" aria-label="Install script">
       <div className="mb-3 flex items-center justify-between">
-        <h2 className="text-lg font-semibold text-gray-900">Install Script</h2>
+        <h2 className="text-lg font-semibold text-gray-100">Install Script</h2>
         <button
           onClick={handleCopy}
           aria-label={copied ? "Copied to clipboard" : "Copy install script to clipboard"}
@@ -31,7 +31,7 @@ export default function ScriptGenerator({
           {copied ? "Copied!" : "Copy to clipboard"}
         </button>
       </div>
-      <pre className="overflow-x-auto rounded-md bg-gray-900 p-4 text-sm text-green-400">
+      <pre className="overflow-x-auto rounded-md bg-gray-950 p-4 text-sm text-green-400">
         {script}
       </pre>
     </section>
