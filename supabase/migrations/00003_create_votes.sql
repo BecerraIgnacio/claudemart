@@ -1,0 +1,10 @@
+CREATE TABLE votes (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  item_id UUID NOT NULL REFERENCES items(id) ON DELETE CASCADE,
+  value SMALLINT NOT NULL CHECK (value IN (1, -1)),
+  created_at TIMESTAMPTZ DEFAULT now() NOT NULL,
+  UNIQUE(user_id, item_id)
+);
+
+ALTER TABLE votes ENABLE ROW LEVEL SECURITY;

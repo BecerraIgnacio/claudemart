@@ -2,8 +2,10 @@
 
 import { useEffect } from "react";
 import type { ReactNode } from "react";
-import type { ItemType } from "./ItemCard";
+import type { ItemType } from "@/types";
 import { ThumbsUp, X, Download, Calendar, User, ExternalLink } from "lucide-react";
+import { typeColors } from "@/lib/constants/design-tokens";
+import { InstallCommand } from "@/components/install-command";
 
 export interface ItemDetailData {
   name: string;
@@ -14,13 +16,6 @@ export interface ItemDetailData {
   votes: number;
   icon: ReactNode;
 }
-
-const typeColors: Record<ItemType, { bg: string; dot: string; hex: string; glow: string; ring: string }> = {
-  agent: { bg: "bg-orange-500/10 text-orange-400", dot: "bg-orange-400", hex: "#fb923c", glow: "rgba(251,146,60,0.4)", ring: "rgba(251,146,60,0.2)" },
-  skill: { bg: "bg-blue-500/10 text-blue-400", dot: "bg-blue-400", hex: "#60a5fa", glow: "rgba(96,165,250,0.4)", ring: "rgba(96,165,250,0.2)" },
-  plugin: { bg: "bg-purple-500/10 text-purple-400", dot: "bg-purple-400", hex: "#c084fc", glow: "rgba(192,132,252,0.4)", ring: "rgba(192,132,252,0.2)" },
-  pack: { bg: "bg-green-500/10 text-green-400", dot: "bg-green-400", hex: "#4ade80", glow: "rgba(74,222,128,0.4)", ring: "rgba(74,222,128,0.2)" },
-};
 
 export function ItemDetailModal({ item, onClose }: { item: ItemDetailData; onClose: () => void }) {
   const colors = typeColors[item.type];
@@ -128,20 +123,7 @@ export function ItemDetailModal({ item, onClose }: { item: ItemDetailData; onClo
           {/* Install command */}
           <div className="mt-6">
             <h3 className="text-sm font-medium uppercase tracking-wider text-muted-foreground mb-3">Install</h3>
-            <div
-              className="flex items-center justify-between rounded-xl px-4 py-3"
-              style={{
-                background: "rgba(255,255,255,0.03)",
-                border: "1px solid rgba(255,255,255,0.06)",
-              }}
-            >
-              <code className="text-sm text-card-foreground">
-                claude install {item.author}/{item.name.toLowerCase().replace(/\s+/g, "-")}
-              </code>
-              <button className="text-xs text-muted-foreground hover:text-foreground transition-colors">
-                Copy
-              </button>
-            </div>
+            <InstallCommand command={`claude install ${item.author}/${item.name.toLowerCase().replace(/\s+/g, "-")}`} />
           </div>
 
           {/* Actions */}

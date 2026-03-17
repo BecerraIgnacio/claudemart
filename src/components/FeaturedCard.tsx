@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import type { ItemType } from "./ItemCard";
+import type { ItemType } from "@/types";
 
 export interface FeaturedCardProps {
   name: string;
