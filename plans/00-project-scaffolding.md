@@ -8,6 +8,8 @@ Nothing — this is the foundation.
 
 ## Steps
 
+> **Note:** Steps 9–11 are already complete. The existing `layout.tsx` (Space Mono font, dark theme), `globals.css` (OKLCH dark theme variables), and `page.tsx` (full landing page with hero, featured cards, trending grid) must not be overwritten.
+
 1. **Initialize Next.js project**
    ```bash
    npx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias "@/*" --use-npm
@@ -87,11 +89,11 @@ Nothing — this is the foundation.
    GITHUB_CLIENT_SECRET=
    ```
 
-9. **Create root layout** `src/app/layout.tsx` — HTML shell with Tailwind globals, Inter font.
+9. ~~Create root layout~~ **DONE** — `src/app/layout.tsx` already exists with Space Mono font and dark class.
 
-10. **Create global styles** `src/app/globals.css` — Tailwind directives.
+10. ~~Create global styles~~ **DONE** — `src/app/globals.css` already exists with full OKLCH dark theme, shadcn integration, and Space Mono font.
 
-11. **Create placeholder home page** `src/app/page.tsx` — simple "Coming soon" text.
+11. ~~Create placeholder home page~~ **DONE** — `src/app/page.tsx` already exists with full landing page (HeroBackground, nav, search, featured cards, trending grid, footer).
 
 12. **Update `.gitignore`** — ensure `node_modules`, `.next`, `.env.local` are ignored.
 

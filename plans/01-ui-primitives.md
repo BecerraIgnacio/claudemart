@@ -3,15 +3,16 @@
 ## Goal
 Build stateless, presentational UI components that every page will reuse. Pure Tailwind styling, no business logic. Each component gets a unit test.
 
+> **Note:** The project already uses shadcn (base-nova style) with OKLCH dark theme variables in `globals.css`. Prefer `npx shadcn@latest add <component>` for Card, Input, Badge, Avatar, Textarea, Select, Skeleton — they will auto-inherit the theme. Only create custom components for CopyButton and EmptyState.
+
 ## Depends On
 Plan 00 (scaffolding, Vitest, Tailwind)
 
 ## Components
 
-### 1. Button (`src/components/ui/button.tsx`)
-- Props: `variant` (primary | secondary | ghost | danger), `size` (sm | md | lg), `disabled`, `loading`, `children`, native button props
-- Render: `<button>` with Tailwind classes per variant/size
-- Loading state shows a spinner and disables interaction
+### 1. Button (`src/components/ui/button.tsx`) — ALREADY EXISTS
+- **Skip** — a shadcn base-nova Button with CVA variants already exists and inherits the dark theme from `globals.css`.
+- Do NOT create a new button. All plans should import from `@/components/ui/button`.
 
 ### 2. Card (`src/components/ui/card.tsx`)
 - Props: `children`, `className` (for overrides)

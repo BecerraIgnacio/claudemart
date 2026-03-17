@@ -9,8 +9,9 @@ Plan 01 (UI primitives), Plan 02 (constants), Plan 05 (queries)
 ## Pages & Components
 
 ### `src/app/(main)/layout.tsx` — Main layout
-- Navigation header with logo, links (Browse, Bundles — added later), search
-- Footer with minimal links
+- **Extract** the nav and footer from the existing `src/app/page.tsx` into this layout. Preserve the exact styling:
+  - Nav: `border-b border-border bg-background/80 backdrop-blur-sm sticky top-0` with logo (logo.svg + "Claude" in orange-500 + "mart"), nav links in `text-muted-foreground hover:text-foreground`, sign-in button in `bg-primary`.
+  - Footer: `border-t border-border bg-background py-8` with simple text links.
 - Server component
 
 ### `src/app/(main)/browse/page.tsx` — Browse page (server component)
@@ -31,16 +32,15 @@ Plan 01 (UI primitives), Plan 02 (constants), Plan 05 (queries)
 - On change: updates URL search params via `useRouter().push()` (preserves other params)
 - Clear all filters button
 
-### `src/components/item-card.tsx` — Server component
-- Props: `item: ItemWithAuthor`
-- Shows: icon (32x32), name, short_description, type badge, vote count, tag badges (max 3), author avatar + username
-- Entire card is a link to `/item/[slug]`
-- Compact, scannable design
+### `src/components/item-card.tsx` — ALREADY EXISTS as `ItemCard.tsx`
+- **Do NOT create.** Use the existing `src/components/ItemCard.tsx` which has the polished dark gradient card surface, spring hover animation (translateY + scale + type-colored glow), icon with drop-shadow, three-dot type indicator, and progressive disclosure "+Add" button.
+- **Refactor only:** Update `ItemCardProps` to accept `ItemWithAuthor` type from `src/types/` instead of the current manual props. The visual output must remain identical.
+- Import: `import { ItemCard } from "@/components/ItemCard"`
 
-### `src/components/item-grid.tsx`
-- Props: `items: ItemWithAuthor[]`
-- Responsive CSS Grid: 1 col mobile, 2 cols tablet, 3 cols desktop
-- Renders ItemCard for each item
+### `src/components/item-grid.tsx` — ALREADY EXISTS as `ItemGrid.tsx`
+- **Do NOT create.** Use the existing `src/components/ItemGrid.tsx` which renders a responsive grid (2 cols md, 4 cols lg) with modal support via `ItemDetailModal`.
+- **Refactor only:** Update to accept `ItemWithAuthor[]` instead of the current props shape.
+- Import: `import { ItemGrid } from "@/components/ItemGrid"`
 
 ### Pagination component (inline in browse page or small component)
 - Previous/Next buttons
@@ -61,9 +61,11 @@ Plan 01 (UI primitives), Plan 02 (constants), Plan 05 (queries)
 - `src/app/(main)/layout.tsx`
 - `src/app/(main)/browse/page.tsx`
 - `src/app/(main)/browse/loading.tsx`
-- `src/components/item-card.tsx`
 - `src/components/browse-filters.tsx`
-- `src/components/item-grid.tsx`
+
+## Files Refactored (DO NOT recreate)
+- `src/components/ItemCard.tsx` — update props to accept `ItemWithAuthor`
+- `src/components/ItemGrid.tsx` — update props to accept `ItemWithAuthor[]`
 
 ## Verification
 ```bash
