@@ -8,6 +8,7 @@ import { typeColors } from "@/lib/constants/design-tokens";
 import { InstallCommand } from "@/components/install-command";
 
 export interface ItemDetailData {
+  id?: string;
   name: string;
   author: string;
   type: ItemType;
@@ -123,7 +124,7 @@ export function ItemDetailModal({ item, onClose }: { item: ItemDetailData; onClo
           {/* Install command */}
           <div className="mt-6">
             <h3 className="text-sm font-medium uppercase tracking-wider text-muted-foreground mb-3">Install</h3>
-            <InstallCommand command={`claude install ${item.author}/${item.name.toLowerCase().replace(/\s+/g, "-")}`} />
+            <InstallCommand command={`claude install ${item.author}/${item.name.toLowerCase().replace(/\s+/g, "-")}`} itemId={item.id} />
           </div>
 
           {/* Actions */}

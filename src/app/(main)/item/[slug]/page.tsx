@@ -50,7 +50,7 @@ export default async function ItemDetailPage({ params }: Props) {
         <h2 className="text-sm font-medium uppercase tracking-wider text-muted-foreground mb-3">
           Install
         </h2>
-        <InstallCommand command={item.install_command} />
+        <InstallCommand command={item.install_command} itemId={item.id} />
       </section>
 
       {/* Description / README */}

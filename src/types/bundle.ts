@@ -1,4 +1,4 @@
-import type { Item } from './item'
+import type { ItemWithAuthor } from './item'
 
 export type Bundle = {
   id: string
@@ -11,7 +11,7 @@ export type Bundle = {
 }
 
 export type BundleWithItems = Bundle & {
-  items: Item[]
+  items: ItemWithAuthor[]
   author: {
     username: string
     display_name: string

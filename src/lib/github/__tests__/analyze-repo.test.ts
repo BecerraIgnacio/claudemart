@@ -13,16 +13,14 @@ const VALID_RESPONSE = {
 }
 
 const mockCreate = vi.fn().mockResolvedValue({
-  choices: [{ message: { content: JSON.stringify(VALID_RESPONSE) } }],
+  content: [{ type: 'text', text: JSON.stringify(VALID_RESPONSE) }],
 })
 
-vi.mock('openai', () => {
+vi.mock('@anthropic-ai/sdk', () => {
   return {
-    default: class MockOpenAI {
-      chat = {
-        completions: {
-          create: mockCreate,
-        },
+    default: class MockAnthropic {
+      messages = {
+        create: mockCreate,
       }
     },
   }
@@ -42,7 +40,7 @@ describe('analyzeRepo', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     mockCreate.mockResolvedValue({
-      choices: [{ message: { content: JSON.stringify(VALID_RESPONSE) } }],
+      content: [{ type: 'text', text: JSON.stringify(VALID_RESPONSE) }],
     })
   })
 
@@ -69,9 +67,9 @@ describe('analyzeRepo', () => {
     expect(['agent', 'skill', 'plugin', 'pack']).toContain(result.type)
   })
 
-  it('throws on empty OpenAI response', async () => {
+  it('throws on empty Anthropic response', async () => {
     mockCreate.mockResolvedValueOnce({
-      choices: [{ message: { content: null } }],
+      content: [],
     })
 
     const { analyzeRepo } = await import('../analyze-repo')

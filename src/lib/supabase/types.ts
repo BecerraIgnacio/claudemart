@@ -43,6 +43,7 @@ export type Database = {
           github_url?: string
           created_at?: string
         }
+        Relationships: []
       }
       items: {
         Row: {
@@ -93,6 +94,15 @@ export type Database = {
           vote_count?: number
           install_count?: number
         }
+        Relationships: [
+          {
+            foreignKeyName: 'items_author_id_fkey'
+            columns: ['author_id']
+            isOneToOne: false
+            referencedRelation: 'users'
+            referencedColumns: ['id']
+          },
+        ]
       }
       votes: {
         Row: {
@@ -116,6 +126,22 @@ export type Database = {
           value?: number
           created_at?: string
         }
+        Relationships: [
+          {
+            foreignKeyName: 'votes_user_id_fkey'
+            columns: ['user_id']
+            isOneToOne: false
+            referencedRelation: 'users'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'votes_item_id_fkey'
+            columns: ['item_id']
+            isOneToOne: false
+            referencedRelation: 'items'
+            referencedColumns: ['id']
+          },
+        ]
       }
       comments: {
         Row: {
@@ -145,6 +171,22 @@ export type Database = {
           created_at?: string
           updated_at?: string
         }
+        Relationships: [
+          {
+            foreignKeyName: 'comments_item_id_fkey'
+            columns: ['item_id']
+            isOneToOne: false
+            referencedRelation: 'items'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'comments_user_id_fkey'
+            columns: ['user_id']
+            isOneToOne: false
+            referencedRelation: 'users'
+            referencedColumns: ['id']
+          },
+        ]
       }
       bundles: {
         Row: {
@@ -174,6 +216,15 @@ export type Database = {
           created_at?: string
           updated_at?: string
         }
+        Relationships: [
+          {
+            foreignKeyName: 'bundles_author_id_fkey'
+            columns: ['author_id']
+            isOneToOne: false
+            referencedRelation: 'users'
+            referencedColumns: ['id']
+          },
+        ]
       }
       bundle_items: {
         Row: {
@@ -191,24 +242,61 @@ export type Database = {
           item_id?: string
           added_at?: string
         }
+        Relationships: [
+          {
+            foreignKeyName: 'bundle_items_bundle_id_fkey'
+            columns: ['bundle_id']
+            isOneToOne: false
+            referencedRelation: 'bundles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'bundle_items_item_id_fkey'
+            columns: ['item_id']
+            isOneToOne: false
+            referencedRelation: 'items'
+            referencedColumns: ['id']
+          },
+        ]
       }
       installs: {
         Row: {
           id: string
           item_id: string
+          ip_hash: string | null
           created_at: string
         }
         Insert: {
           id?: string
           item_id: string
+          ip_hash?: string | null
           created_at?: string
         }
         Update: {
           id?: string
           item_id?: string
+          ip_hash?: string | null
           created_at?: string
         }
+        Relationships: [
+          {
+            foreignKeyName: 'installs_item_id_fkey'
+            columns: ['item_id']
+            isOneToOne: false
+            referencedRelation: 'items'
+            referencedColumns: ['id']
+          },
+        ]
       }
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      [_ in never]: never
+    }
+    Enums: {
+      [_ in never]: never
     }
   }
 }

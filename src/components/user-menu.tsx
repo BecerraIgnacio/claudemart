@@ -50,7 +50,7 @@ export function UserMenu({ user }: { user: User }) {
             <p className="text-xs text-muted-foreground truncate">@{user.username}</p>
           </div>
           <Link
-            href={`/user/${user.username}`}
+            href={`/profile/${user.username}`}
             onClick={() => setOpen(false)}
             className="block px-4 py-2 text-sm hover:bg-muted transition-colors"
           >

@@ -8,15 +8,18 @@ import { Button } from "@/components/ui/button"
 function CopyButton({
   value,
   className,
+  onCopy,
 }: {
   value: string
   className?: string
+  onCopy?: () => void
 }) {
   const [copied, setCopied] = useState(false)
 
   const handleCopy = async () => {
     await navigator.clipboard.writeText(value)
     setCopied(true)
+    onCopy?.()
     setTimeout(() => setCopied(false), 2000)
   }
 

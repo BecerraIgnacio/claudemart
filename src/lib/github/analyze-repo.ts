@@ -1,4 +1,4 @@
-import OpenAI from 'openai'
+import Anthropic from '@anthropic-ai/sdk'
 import type { RepoContext } from './fetch-repo-context'
 import { marketplaceJsonSchema } from '../validators/manifest'
 import type { MarketplaceJson } from '../validators/manifest'
@@ -40,23 +40,22 @@ function buildUserPrompt(ctx: RepoContext): string {
 }
 
 export async function analyzeRepo(ctx: RepoContext): Promise<MarketplaceJson> {
-  const client = new OpenAI()
+  const client = new Anthropic()
 
-  const response = await client.chat.completions.create({
-    model: 'gpt-4o',
-    response_format: { type: 'json_object' },
+  const response = await client.messages.create({
+    model: 'claude-sonnet-4-6',
+    max_tokens: 1024,
+    system: SYSTEM_PROMPT,
     messages: [
-      { role: 'system', content: SYSTEM_PROMPT },
       { role: 'user', content: buildUserPrompt(ctx) },
     ],
-    temperature: 0.3,
   })
 
-  const content = response.choices[0]?.message?.content
-  if (!content) {
-    throw new Error('No response from OpenAI')
+  const textBlock = response.content.find((block) => block.type === 'text')
+  if (!textBlock || textBlock.type !== 'text') {
+    throw new Error('No text response from Anthropic')
   }
 
-  const parsed = JSON.parse(content)
+  const parsed = JSON.parse(textBlock.text)
   return marketplaceJsonSchema.parse(parsed)
 }

@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import type { ItemType, ItemWithAuthor, Item } from '@/types'
+import type { ItemType, ItemWithAuthor } from '@/types'
 import type { Database } from '../types'
 
 type Client = SupabaseClient<Database>
@@ -87,16 +87,16 @@ export async function getItemBySlug(
 export async function getItemsByAuthor(
   client: Client,
   authorId: string
-): Promise<Item[]> {
+): Promise<ItemWithAuthor[]> {
   const { data, error } = await client
     .from('items')
-    .select('*')
+    .select(ITEM_WITH_AUTHOR)
     .eq('author_id', authorId)
     .order('created_at', { ascending: false })
 
   if (error) throw error
 
-  return data as Item[]
+  return data as unknown as ItemWithAuthor[]
 }
 
 export async function getTrendingItems(

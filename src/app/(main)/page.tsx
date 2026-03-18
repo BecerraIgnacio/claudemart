@@ -5,6 +5,8 @@ import { ItemGrid } from "@/components/ItemGrid";
 import type { ItemType } from "@/types";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { getTrendingItems, getNewestItems } from "@/lib/supabase/queries/items";
+import { getBundles } from "@/lib/supabase/queries/bundles";
+import { BundleGrid } from "@/components/bundle-grid";
 import {
   Zap,
   Code,
@@ -29,9 +31,10 @@ const typeLabels: Record<ItemType, string> = {
 
 export default async function Home() {
   const supabase = await createServerSupabaseClient();
-  const [trending, newest] = await Promise.all([
+  const [trending, newest, { bundles }] = await Promise.all([
     getTrendingItems(supabase, 8),
     getNewestItems(supabase, 8),
+    getBundles(supabase, { limit: 3 }),
   ]);
 
   const featured = trending.slice(0, 2);
@@ -106,13 +109,24 @@ export default async function Home() {
       </section>
 
       {/* Newest */}
-      <section className="mx-auto max-w-6xl px-6 pb-20">
+      <section className="mx-auto max-w-6xl px-6 pb-12">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-sm font-medium uppercase tracking-wider text-muted-foreground">Newest</h2>
           <Link href="/browse?sort=newest" className="text-sm text-muted-foreground hover:text-foreground transition-colors">View all &rarr;</Link>
         </div>
         <ItemGrid items={newest} />
       </section>
+
+      {/* Featured Bundles */}
+      {bundles.length > 0 && (
+        <section className="mx-auto max-w-6xl px-6 pb-20">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-sm font-medium uppercase tracking-wider text-muted-foreground">Featured Bundles</h2>
+            <Link href="/bundles" className="text-sm text-muted-foreground hover:text-foreground transition-colors">View all &rarr;</Link>
+          </div>
+          <BundleGrid bundles={bundles} />
+        </section>
+      )}
     </>
   );
 }
