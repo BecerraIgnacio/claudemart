@@ -17,13 +17,13 @@ export function usePro() {
         return
       }
 
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('subscriptions')
         .select('status, current_period_end')
         .eq('user_id', user.id)
         .single()
 
-      if (data && data.status === 'active' && new Date(data.current_period_end) > new Date()) {
+      if (!error && data && data.status === 'active' && new Date(data.current_period_end) > new Date()) {
         setIsPro(true)
       }
 
