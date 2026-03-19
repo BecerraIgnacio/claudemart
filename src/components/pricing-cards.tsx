@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Check, Crown, Loader2, X } from "lucide-react"
+import { Check, Crown, ExternalLink, Loader2 } from "lucide-react"
 import { useUser } from "@/lib/hooks/use-user"
 import { usePro } from "@/lib/hooks/use-pro"
 
@@ -25,14 +25,14 @@ export function PricingCards() {
   const { isPro, loading: proLoading } = usePro()
   const [yearly, setYearly] = useState(false)
   const [checkoutLoading, setCheckoutLoading] = useState(false)
-  const [cancelLoading, setCancelLoading] = useState(false)
+  const [portalLoading, setPortalLoading] = useState(false)
 
   const loading = userLoading || proLoading
 
   const handleCheckout = async () => {
     setCheckoutLoading(true)
     try {
-      const res = await fetch("/api/nowpayments/checkout", {
+      const res = await fetch("/api/lemonsqueezy/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ plan: yearly ? "yearly" : "monthly" }),
@@ -46,14 +46,18 @@ export function PricingCards() {
     }
   }
 
-  const handleCancel = async () => {
-    if (!confirm("Are you sure you want to cancel your subscription?")) return
-    setCancelLoading(true)
+  const handlePortal = async () => {
+    setPortalLoading(true)
     try {
-      await fetch("/api/nowpayments/cancel", { method: "POST" })
-      window.location.reload()
+      const res = await fetch("/api/lemonsqueezy/portal", { method: "POST" })
+      const data = await res.json()
+      if (data.url) {
+        window.open(data.url, "_blank")
+      }
     } catch {
-      setCancelLoading(false)
+      /* ignore */
+    } finally {
+      setPortalLoading(false)
     }
   }
 
@@ -146,16 +150,16 @@ export function PricingCards() {
             </div>
           ) : isPro ? (
             <button
-              onClick={handleCancel}
-              disabled={cancelLoading}
-              className="w-full flex items-center justify-center gap-2 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm font-medium text-red-400 transition-colors hover:bg-red-500/20"
+              onClick={handlePortal}
+              disabled={portalLoading}
+              className="w-full flex items-center justify-center gap-2 rounded-lg border border-orange-500/30 bg-orange-500/10 px-4 py-2.5 text-sm font-medium text-orange-400 transition-colors hover:bg-orange-500/20"
             >
-              {cancelLoading ? (
+              {portalLoading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                <X className="h-4 w-4" />
+                <ExternalLink className="h-4 w-4" />
               )}
-              Cancel Subscription
+              Manage Subscription
             </button>
           ) : !user ? (
             <div className="rounded-lg border border-border px-4 py-2.5 text-center text-sm text-muted-foreground">
@@ -172,7 +176,7 @@ export function PricingCards() {
               ) : (
                 <Crown className="h-4 w-4" />
               )}
-              Pay with Crypto
+              Start 7-Day Free Trial
             </button>
           )}
         </div>

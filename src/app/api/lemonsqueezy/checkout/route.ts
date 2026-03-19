@@ -1,15 +1,11 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
+import { createCheckout } from '@lemonsqueezy/lemonsqueezy.js'
 import { createServerSupabaseClient } from '@/lib/supabase/server'
-import { npFetch } from '@/lib/nowpayments/client'
-import { NP_CONFIG } from '@/lib/nowpayments/config'
-import type { PlanInterval } from '@/lib/nowpayments/config'
+import { initLemonSqueezy } from '@/lib/lemonsqueezy/client'
+import { LS_CONFIG } from '@/lib/lemonsqueezy/config'
+import type { PlanInterval } from '@/lib/lemonsqueezy/config'
 import { getUserSubscription } from '@/lib/supabase/queries/subscriptions'
-
-type SubscriptionResponse = {
-  id: string
-  invoice_url: string
-}
 
 export async function POST(request: NextRequest) {
   const supabase = await createServerSupabaseClient()
@@ -26,22 +22,29 @@ export async function POST(request: NextRequest) {
 
   const body = await request.json() as { plan?: string }
   const interval: PlanInterval = body.plan === 'yearly' ? 'yearly' : 'monthly'
-  const plan = NP_CONFIG.plans[interval]
+  const variantId = LS_CONFIG.variants[interval]
+
+  initLemonSqueezy()
 
   try {
-    const sub = await npFetch<SubscriptionResponse>('/v1/subscription', {
-      method: 'POST',
-      body: JSON.stringify({
-        subscription_plan_id: Number(plan.id),
-        email: user.email,
-        order_id: user.id,
-        success_url: NP_CONFIG.successUrl,
-        cancel_url: NP_CONFIG.cancelUrl,
-        partially_paid_url: NP_CONFIG.partiallyPaidUrl,
-      }),
+    const { data, error } = await createCheckout(LS_CONFIG.storeId, variantId, {
+      checkoutData: {
+        email: user.email ?? undefined,
+        custom: {
+          user_id: user.id,
+        },
+        trialLengthDays: 7,
+      },
+      productOptions: {
+        redirectUrl: LS_CONFIG.successUrl,
+      },
     })
 
-    return NextResponse.json({ url: sub.invoice_url })
+    if (error) {
+      return NextResponse.json({ error: 'Failed to create checkout' }, { status: 500 })
+    }
+
+    return NextResponse.json({ url: data?.data.attributes.url })
   } catch {
     return NextResponse.json({ error: 'Failed to create checkout' }, { status: 500 })
   }
