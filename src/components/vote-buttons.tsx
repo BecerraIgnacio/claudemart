@@ -2,6 +2,8 @@
 
 import { useState } from 'react'
 import { ChevronUp, ChevronDown } from 'lucide-react'
+import { usePathname, useSearchParams } from 'next/navigation'
+import { buildLoginPath } from '@/lib/auth/paths'
 import { useUser } from '@/lib/hooks/use-user'
 
 type Props = {
@@ -12,15 +14,19 @@ type Props = {
 
 export function VoteButtons({ itemId, initialCount, initialUserVote }: Props) {
   const { isAuthenticated } = useUser()
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
   const [count, setCount] = useState(initialCount)
   const [userVote, setUserVote] = useState<1 | -1 | null>(initialUserVote)
+  const query = searchParams.toString()
+  const loginPath = buildLoginPath(`${pathname}${query ? `?${query}` : ''}`)
 
   async function handleVote(direction: 1 | -1, e: React.MouseEvent) {
     e.preventDefault()
     e.stopPropagation()
 
     if (!isAuthenticated) {
-      window.location.href = '/auth/login'
+      window.location.assign(loginPath)
       return
     }
 

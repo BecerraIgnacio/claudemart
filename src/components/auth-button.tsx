@@ -1,16 +1,16 @@
 'use client'
 
-import { createClient } from '@/lib/supabase/client'
+import { usePathname, useSearchParams } from 'next/navigation'
+import { buildLoginPath } from '@/lib/auth/paths'
 
 export function AuthButton() {
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
+
   function handleSignIn() {
-    const supabase = createClient()
-    supabase.auth.signInWithOAuth({
-      provider: 'github',
-      options: {
-        redirectTo: `${window.location.origin}/login/callback`,
-      },
-    })
+    const query = searchParams.toString()
+    const next = `${pathname}${query ? `?${query}` : ''}`
+    window.location.assign(buildLoginPath(next))
   }
 
   return (

@@ -2,14 +2,15 @@ import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
+import { buildLoginPath, sanitizeNextPath } from '@/lib/auth/paths'
 
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url)
   const code = searchParams.get('code')
-  const next = searchParams.get('next') ?? '/'
+  const next = sanitizeNextPath(searchParams.get('next'))
 
   if (!code) {
-    return NextResponse.redirect(`${origin}${next}`)
+    return NextResponse.redirect(new URL(buildLoginPath(next), origin))
   }
 
   const cookieStore = await cookies()
@@ -36,9 +37,10 @@ export async function GET(request: NextRequest) {
   const { error: exchangeError } = await supabase.auth.exchangeCodeForSession(code)
   if (exchangeError) {
     console.error('Auth exchange error:', exchangeError)
-    return NextResponse.redirect(`${origin}${next}`)
+    const loginUrl = new URL(buildLoginPath(next), origin)
+    loginUrl.searchParams.set('error', 'Could not sign in with GitHub. Please try again.')
+    return NextResponse.redirect(loginUrl)
   }
-  console.log('Auth exchange successful, cookies on response:', response.cookies.getAll().map(c => c.name))
 
   const { data: { user: authUser } } = await supabase.auth.getUser()
   if (authUser) {
@@ -55,7 +57,6 @@ export async function GET(request: NextRequest) {
       { onConflict: 'id' }
     )
     if (upsertError) console.error('User upsert error:', upsertError)
-    else console.log('User upserted:', authUser.id)
   }
 
   return response
