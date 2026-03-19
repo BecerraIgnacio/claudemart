@@ -1,11 +1,10 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { User as AuthUser } from '@supabase/supabase-js'
+import type { Session } from '@supabase/supabase-js'
 import { AlertCircle, Loader2 } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 import { buildLoginPath } from '@/lib/auth/paths'
-import { syncProfileFromAuthUser } from '@/lib/auth/sync-profile'
 
 const CALLBACK_TIMEOUT_MS = 10000
 
@@ -29,28 +28,43 @@ export function LoginCallbackClient({
     let active = true
     const supabase = createClient()
 
-    const finishLogin = async (user: AuthUser) => {
+    const finishLogin = async (session: Session) => {
       if (!active || completedRef.current) {
         return
       }
 
       completedRef.current = true
-      setStatus('Setting up your account...')
+      setStatus('Saving your session...')
 
-      const { error: syncError } = await syncProfileFromAuthUser(user)
+      const response = await fetch('/api/auth/session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          access_token: session.access_token,
+          refresh_token: session.refresh_token,
+        }),
+      })
+
+      const payload = await response.json().catch(() => ({}))
       if (!active) {
         return
       }
 
-      if (syncError) {
-        console.error('User profile sync error:', syncError)
+      if (!response.ok) {
+        completedRef.current = false
+        setError(
+          typeof payload?.error === 'string'
+            ? payload.error
+            : 'Could not save your login session.'
+        )
+        return
       }
 
       window.location.replace(nextPath)
     }
 
     const checkSession = async () => {
-      const { data: { user }, error } = await supabase.auth.getUser()
+      const { data: { session }, error } = await supabase.auth.getSession()
 
       if (!active) {
         return
@@ -61,14 +75,14 @@ export function LoginCallbackClient({
         return
       }
 
-      if (user) {
-        await finishLogin(user)
+      if (session?.user) {
+        await finishLogin(session)
       }
     }
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if ((event === 'SIGNED_IN' || event === 'INITIAL_SESSION' || event === 'TOKEN_REFRESHED') && session?.user) {
-        void finishLogin(session.user)
+        void finishLogin(session)
       }
     })
 
