@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react'
 import type { User as AuthUser } from '@supabase/supabase-js'
 import { createClient } from '@/lib/supabase/client'
 import type { User } from '@/types'
+import { buildProfileFromAuthUser } from '@/lib/auth/profile-payload'
+import { syncProfileFromAuthUser } from '@/lib/auth/sync-profile'
 
 const USER_LOAD_TIMEOUT_MS = 10000
 
@@ -32,19 +34,39 @@ export function useUser() {
         setAuthUser(authUser ?? null)
 
         if (authUser) {
+          const fallbackUser = buildProfileFromAuthUser(authUser)
           const { data, error } = await supabase
             .from('users')
             .select('*')
             .eq('id', authUser.id)
-            .single()
+            .maybeSingle()
 
           if (!active) return
 
-          if (error && error.code !== 'PGRST116') {
+          if (error) {
             setError(`Profile lookup failed: ${error.message}`)
+            setUser(fallbackUser)
+            const synced = await syncProfileFromAuthUser(authUser)
+            if (!active) return
+            setUser(synced.profile)
+            if (synced.error) {
+              setError(`Profile lookup failed: ${synced.error}`)
+            }
+            return
           }
 
-          setUser((data as User | null) ?? null)
+          if (!data) {
+            setUser(fallbackUser)
+            const synced = await syncProfileFromAuthUser(authUser)
+            if (!active) return
+            setUser(synced.profile)
+            if (synced.error) {
+              setError(synced.error)
+            }
+            return
+          }
+
+          setUser(data as User)
         } else {
           setUser(null)
         }
@@ -70,14 +92,30 @@ export function useUser() {
           setAuthUser(authUser ?? null)
 
           if (authUser) {
+            const fallbackUser = buildProfileFromAuthUser(authUser)
             const { data, error } = await supabase
               .from('users')
               .select('*')
               .eq('id', authUser.id)
-              .single()
+              .maybeSingle()
             if (!active) return
-            setError(error && error.code !== 'PGRST116' ? `Profile lookup failed: ${error.message}` : null)
-            setUser((data as User | null) ?? null)
+
+            if (error) {
+              setUser(fallbackUser)
+              const synced = await syncProfileFromAuthUser(authUser)
+              if (!active) return
+              setUser(synced.profile)
+              setError(synced.error ? `Profile lookup failed: ${synced.error}` : null)
+            } else if (!data) {
+              setUser(fallbackUser)
+              const synced = await syncProfileFromAuthUser(authUser)
+              if (!active) return
+              setUser(synced.profile)
+              setError(synced.error)
+            } else {
+              setError(null)
+              setUser(data as User)
+            }
           }
           setLoading(false)
         } else if (event === 'SIGNED_OUT') {

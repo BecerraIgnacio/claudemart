@@ -1,7 +1,7 @@
 'use client'
 
 import { Github } from 'lucide-react'
-import { buildLoginStartPath } from '@/lib/auth/paths'
+import { startGitHubSignIn } from '@/lib/auth/start-github-sign-in'
 
 type Props = {
   nextPath: string
@@ -9,8 +9,6 @@ type Props = {
 }
 
 export function LoginPageClient({ nextPath, initialError = null }: Props) {
-  const loginStartPath = buildLoginStartPath(nextPath)
-
   return (
     <main className="mx-auto flex min-h-[calc(100vh-140px)] max-w-xl items-center justify-center px-4 py-12">
       <div className="w-full rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,#111216_0%,#09090b_100%)] p-8 text-center text-white shadow-[0_24px_90px_rgba(0,0,0,0.35)]">
@@ -29,13 +27,16 @@ export function LoginPageClient({ nextPath, initialError = null }: Props) {
           </div>
         ) : null}
 
-        <a
-          href={loginStartPath}
+        <button
+          type="button"
+          onClick={() => {
+            void startGitHubSignIn(nextPath)
+          }}
           className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-orange-500 px-5 text-sm font-medium text-white transition-colors hover:bg-orange-600"
         >
           <Github className="h-4 w-4" />
           Continue with GitHub
-        </a>
+        </button>
       </div>
     </main>
   )

@@ -5,27 +5,9 @@ import type { User as AuthUser } from '@supabase/supabase-js'
 import { AlertCircle, Loader2 } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 import { buildLoginPath } from '@/lib/auth/paths'
+import { syncProfileFromAuthUser } from '@/lib/auth/sync-profile'
 
 const CALLBACK_TIMEOUT_MS = 10000
-
-function buildProfilePayload(user: AuthUser) {
-  const meta = user.user_metadata
-  const fallbackUsername = user.email?.split('@')[0] ?? user.id
-  const username = meta.user_name ?? meta.preferred_username ?? fallbackUsername
-  const rawProviderId = meta.provider_id ?? meta.sub
-  const parsedProviderId = Number(rawProviderId)
-  const providerId = Number.isFinite(parsedProviderId) ? parsedProviderId : Date.now()
-  const avatarUrl = meta.avatar_url ?? `https://github.com/${username}.png`
-
-  return {
-    id: user.id,
-    github_id: providerId,
-    username,
-    display_name: meta.full_name ?? meta.name ?? username,
-    avatar_url: avatarUrl,
-    github_url: `https://github.com/${username}`,
-  }
-}
 
 export function LoginCallbackClient({
   nextPath,
@@ -53,19 +35,15 @@ export function LoginCallbackClient({
       }
 
       completedRef.current = true
-      setStatus('Loading your account...')
+      setStatus('Setting up your account...')
 
-      const payload = buildProfilePayload(user)
-      const { error: upsertError } = await supabase
-        .from('users')
-        .upsert(payload, { onConflict: 'id' })
-
+      const { error: syncError } = await syncProfileFromAuthUser(user)
       if (!active) {
         return
       }
 
-      if (upsertError) {
-        console.error('User upsert error:', upsertError)
+      if (syncError) {
+        console.error('User profile sync error:', syncError)
       }
 
       window.location.replace(nextPath)
