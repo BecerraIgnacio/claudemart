@@ -2,7 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ItemWithAuthor, ItemType } from "@/types";
 import { Zap, Code, Puzzle, Package } from "lucide-react";
-import { VoteButtons } from "@/components/vote-buttons";
+import { VoteButtons } from "@/components/vote-buttons"
+import { AddToStackButton } from "@/components/add-to-stack-button";
+import { CompareButton } from "@/components/compare-button";
 
 export const typeColors: Record<ItemType, { bg: string; text: string; dot: string; hex: string; glow: string; hoverRing: string }> = {
   agent: { bg: "bg-orange-500/10 text-orange-400", text: "text-orange-400", dot: "bg-orange-400", hex: "#fb923c", glow: "rgba(251,146,60,0.4)", hoverRing: "rgba(251,146,60,0.2)" },
@@ -40,10 +42,13 @@ export function ItemCard({ item, userVote }: { item: ItemWithAuthor; userVote?: 
         >
           <Icon className="h-6 w-6" />
         </div>
-        <div className="flex items-center gap-1">
-          <span className={`h-2.5 w-2.5 rounded-full ${colors.dot}`} />
-          <span className={`h-2.5 w-2.5 rounded-full ${colors.dot} opacity-60`} />
-          <span className={`h-2.5 w-2.5 rounded-full ${colors.dot} opacity-30`} />
+        <div className="flex items-center gap-2">
+          <CompareButton slug={item.slug} />
+          <div className="flex items-center gap-1">
+            <span className={`h-2.5 w-2.5 rounded-full ${colors.dot}`} />
+            <span className={`h-2.5 w-2.5 rounded-full ${colors.dot} opacity-60`} />
+            <span className={`h-2.5 w-2.5 rounded-full ${colors.dot} opacity-30`} />
+          </div>
         </div>
       </div>
 
@@ -76,9 +81,15 @@ export function ItemCard({ item, userVote }: { item: ItemWithAuthor; userVote?: 
       {/* Bottom row: votes + add button */}
       <div className="flex items-center justify-between">
         <VoteButtons itemId={item.id} initialCount={item.vote_count} initialUserVote={userVote ?? null} />
-        <span className="rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground transition-all hover:bg-primary/80 opacity-0 group-hover:opacity-100">
-          + Add
-        </span>
+        <AddToStackButton
+          item={{
+            id: item.id,
+            name: item.name,
+            slug: item.slug,
+            type: item.type,
+            install_command: item.install_command,
+          }}
+        />
       </div>
     </Link>
   );

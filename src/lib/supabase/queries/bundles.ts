@@ -1,12 +1,13 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Bundle, BundleWithItems } from '@/types/bundle'
+import type { ItemType } from '@/types/item'
 import type { Database } from '../types'
 
 type Client = SupabaseClient<Database>
 
 const AUTHOR_SELECT = 'username, display_name, avatar_url'
-const BUNDLE_WITH_AUTHOR = `*, author:users!author_id(${AUTHOR_SELECT})`
 const BUNDLE_WITH_ITEMS = `*, author:users!author_id(${AUTHOR_SELECT}), bundle_items(item:items(*, author:users!author_id(${AUTHOR_SELECT})))`
+const BUNDLE_WITH_TYPES = `*, author:users!author_id(${AUTHOR_SELECT}), bundle_items(item:items(type))`
 
 function slugify(name: string): string {
   return name
@@ -43,27 +44,61 @@ async function generateUniqueBundleSlug(client: Client, name: string): Promise<s
   throw new Error('Could not generate a unique slug')
 }
 
+export type BundleFilters = {
+  page?: number
+  limit?: number
+  search?: string
+  tags?: string[]
+}
+
+export type BundleListItem = Bundle & {
+  author: BundleWithItems['author']
+  item_count: number
+  type_counts: Partial<Record<ItemType, number>>
+}
+
 export async function getBundles(
   client: Client,
-  { page = 1, limit = 20 }: { page?: number; limit?: number } = {}
-): Promise<{ bundles: (Bundle & { author: BundleWithItems['author']; item_count: number })[]; total: number }> {
+  filters: BundleFilters = {}
+): Promise<{ bundles: BundleListItem[]; total: number }> {
+  const { page = 1, limit = 20, search, tags } = filters
   const offset = (page - 1) * limit
 
-  const { data, error, count } = await client
+  let query = client
     .from('bundles')
-    .select(`${BUNDLE_WITH_AUTHOR}, bundle_items(count)`, { count: 'exact' })
+    .select(BUNDLE_WITH_TYPES, { count: 'exact' })
+
+  if (search) {
+    query = query.textSearch('name', search, { type: 'websearch' })
+  }
+
+  if (tags && tags.length > 0) {
+    query = query.overlaps('tags', tags)
+  }
+
+  query = query
     .order('created_at', { ascending: false })
     .range(offset, offset + limit - 1)
+
+  const { data, error, count } = await query
 
   if (error) throw error
 
   const bundles = (data as unknown as (Bundle & {
     author: BundleWithItems['author']
-    bundle_items: [{ count: number }]
-  })[]).map(({ bundle_items, ...rest }) => ({
-    ...rest,
-    item_count: bundle_items[0]?.count ?? 0,
-  }))
+    bundle_items: { item: { type: ItemType } }[]
+  })[]).map(({ bundle_items, ...rest }) => {
+    const type_counts: Partial<Record<ItemType, number>> = {}
+    for (const bi of bundle_items) {
+      const t = bi.item.type
+      type_counts[t] = (type_counts[t] ?? 0) + 1
+    }
+    return {
+      ...rest,
+      item_count: bundle_items.length,
+      type_counts,
+    }
+  })
 
   return { bundles, total: count ?? 0 }
 }
@@ -124,13 +159,13 @@ export async function getBundleBySlug(
 
 export async function createBundle(
   client: Client,
-  { name, description, author_id }: { name: string; description: string; author_id: string }
+  { name, description, tags, author_id }: { name: string; description: string; tags?: string[]; author_id: string }
 ): Promise<Bundle> {
   const slug = await generateUniqueBundleSlug(client, name)
 
   const { data, error } = await (client
     .from('bundles') as ReturnType<Client['from']>)
-    .insert({ name, description, slug, author_id } as Record<string, unknown>)
+    .insert({ name, description, tags: tags ?? [], slug, author_id } as Record<string, unknown>)
     .select('*')
     .single()
 

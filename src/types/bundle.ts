@@ -5,6 +5,7 @@ export type Bundle = {
   slug: string
   name: string
   description: string
+  tags: string[]
   author_id: string
   created_at: string
   updated_at: string

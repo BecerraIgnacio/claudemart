@@ -4,6 +4,8 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { getUserById } from "@/lib/supabase/queries/users";
 import { AuthButton } from "@/components/auth-button";
 import { UserMenu } from "@/components/user-menu";
+import { StackDrawer } from "@/components/stack-drawer";
+import { CompareBar } from "@/components/compare-bar";
 
 export default async function MainLayout({
   children,
@@ -29,6 +31,9 @@ export default async function MainLayout({
           <div className="flex items-center gap-6 text-sm font-medium text-muted-foreground">
             <Link href="/browse" className="hover:text-foreground transition-colors">Browse</Link>
             <Link href="/bundles" className="hover:text-foreground transition-colors">Bundles</Link>
+            <Link href="/ai-search" className="hover:text-orange-400 transition-colors">AI Search</Link>
+            <Link href="/pricing" className="hover:text-foreground transition-colors">PRO</Link>
+            <StackDrawer />
             {user ? <UserMenu user={user} /> : <AuthButton />}
           </div>
         </div>
@@ -36,11 +41,16 @@ export default async function MainLayout({
 
       {children}
 
+      {/* Compare floating bar */}
+      <CompareBar />
+
       {/* Footer */}
       <footer className="border-t border-border bg-background py-8">
         <div className="mx-auto max-w-6xl px-6 flex items-center justify-between text-sm text-muted-foreground">
           <span>Claude Code Marketplace</span>
           <div className="flex gap-4">
+            <Link href="/timeline" className="hover:text-foreground transition-colors">Timeline</Link>
+            <Link href="/changelog" className="hover:text-foreground transition-colors">Changelog</Link>
             <a href="#" className="hover:text-foreground transition-colors">GitHub</a>
             <a href="#" className="hover:text-foreground transition-colors">Docs</a>
           </div>

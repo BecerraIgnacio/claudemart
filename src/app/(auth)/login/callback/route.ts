@@ -35,13 +35,15 @@ export async function GET(request: NextRequest) {
 
   const { error: exchangeError } = await supabase.auth.exchangeCodeForSession(code)
   if (exchangeError) {
+    console.error('Auth exchange error:', exchangeError)
     return NextResponse.redirect(`${origin}${next}`)
   }
+  console.log('Auth exchange successful, cookies on response:', response.cookies.getAll().map(c => c.name))
 
   const { data: { user: authUser } } = await supabase.auth.getUser()
   if (authUser) {
     const meta = authUser.user_metadata
-    await supabase.from('users').upsert(
+    const { error: upsertError } = await supabase.from('users').upsert(
       {
         id: authUser.id,
         github_id: meta.provider_id ?? meta.sub,
@@ -52,6 +54,8 @@ export async function GET(request: NextRequest) {
       },
       { onConflict: 'id' }
     )
+    if (upsertError) console.error('User upsert error:', upsertError)
+    else console.log('User upserted:', authUser.id)
   }
 
   return response

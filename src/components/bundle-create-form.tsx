@@ -7,6 +7,7 @@ import { TextareaField } from '@/components/ui/textarea'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { ItemSearchPicker } from '@/components/item-search-picker'
+import { TAG_CATEGORIES } from '@/lib/constants/tags'
 import { createBundleSchema } from '@/lib/validators/bundle'
 import type { ItemWithAuthor } from '@/types'
 
@@ -14,9 +15,16 @@ export function BundleCreateForm() {
   const router = useRouter()
   const [name, setName] = useState('')
   const [description, setDescription] = useState('')
+  const [tags, setTags] = useState<string[]>([])
   const [items, setItems] = useState<ItemWithAuthor[]>([])
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+
+  function toggleTag(tag: string) {
+    setTags((prev) =>
+      prev.includes(tag) ? prev.filter((t) => t !== tag) : prev.length < 5 ? [...prev, tag] : prev
+    )
+  }
 
   function handleAddItem(item: ItemWithAuthor) {
     setItems((prev) => [...prev, item])
@@ -29,7 +37,7 @@ export function BundleCreateForm() {
   async function handleSubmit() {
     setError('')
 
-    const parsed = createBundleSchema.safeParse({ name, description })
+    const parsed = createBundleSchema.safeParse({ name, description, tags })
     if (!parsed.success) {
       const first = parsed.error.issues[0]
       setError(`${first.path.join('.')}: ${first.message}`)
@@ -48,7 +56,7 @@ export function BundleCreateForm() {
       const res = await fetch('/api/bundles', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, description }),
+        body: JSON.stringify({ name, description, tags }),
       })
       const bundle = await res.json()
 
@@ -102,6 +110,29 @@ export function BundleCreateForm() {
         rows={4}
         maxLength={1000}
       />
+
+      <div>
+        <label className="mb-1.5 block text-sm font-medium">Tags <span className="text-muted-foreground font-normal">(up to 5)</span></label>
+        <div className="space-y-2 mt-2">
+          {(Object.entries(TAG_CATEGORIES) as [string, readonly string[]][]).map(([category, categoryTags]) => (
+            <div key={category} className="flex flex-wrap items-center gap-1.5">
+              <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider mr-2 w-16 shrink-0">
+                {category}
+              </span>
+              {categoryTags.map((tag) => (
+                <Badge
+                  key={tag}
+                  variant={tags.includes(tag) ? "default" : "tag"}
+                  className="cursor-pointer"
+                  onClick={() => toggleTag(tag)}
+                >
+                  {tag}
+                </Badge>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
 
       <div>
         <label className="mb-1.5 block text-sm font-medium">Items</label>

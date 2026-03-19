@@ -25,7 +25,11 @@ Type guidelines:
 
 Allowed tags: ${ALL_TAGS.join(', ')}
 
-For install_command, prefer \`claude install\` style commands when appropriate, or the repo's documented install method.`
+IMPORTANT: Select only 2-5 tags that are most relevant to the repository. Do NOT select all tags — only pick the ones that directly apply.
+
+For install_command, prefer \`claude install\` style commands when appropriate, or the repo's documented install method.
+
+Respond with ONLY valid JSON, no markdown fences or extra text.`
 
 function buildUserPrompt(ctx: RepoContext): string {
   const parts = [
@@ -56,6 +60,13 @@ export async function analyzeRepo(ctx: RepoContext): Promise<MarketplaceJson> {
     throw new Error('No text response from Anthropic')
   }
 
-  const parsed = JSON.parse(textBlock.text)
+  // Strip markdown code fences if present
+  let jsonText = textBlock.text.trim()
+  const fenceMatch = jsonText.match(/^```(?:json)?\s*\n?([\s\S]*?)\n?```$/)
+  if (fenceMatch) {
+    jsonText = fenceMatch[1].trim()
+  }
+
+  const parsed = JSON.parse(jsonText)
   return marketplaceJsonSchema.parse(parsed)
 }

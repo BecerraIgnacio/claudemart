@@ -7,6 +7,8 @@ import { InstallCommand } from "@/components/install-command"
 import { MarkdownRenderer } from "@/components/markdown-renderer"
 import { getUserVote } from "@/lib/supabase/queries/votes"
 import { CommentList } from "@/components/comment-list"
+import { DeleteItemButton } from "@/components/delete-item-button"
+import { AddToStackButton } from "@/components/add-to-stack-button"
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -45,11 +47,23 @@ export default async function ItemDetailPage({ params }: Props) {
     <div className="mx-auto max-w-3xl px-4 py-10">
       <ItemDetailHeader item={item} userVote={userVote} />
 
-      {/* Install command */}
+      {/* Install command + Add to Stack */}
       <section className="mt-8">
-        <h2 className="text-sm font-medium uppercase tracking-wider text-muted-foreground mb-3">
-          Install
-        </h2>
+        <div className="flex items-center justify-between mb-3">
+          <h2 className="text-sm font-medium uppercase tracking-wider text-muted-foreground">
+            Install
+          </h2>
+          <AddToStackButton
+            item={{
+              id: item.id,
+              name: item.name,
+              slug: item.slug,
+              type: item.type,
+              install_command: item.install_command,
+            }}
+            size="md"
+          />
+        </div>
         <InstallCommand command={item.install_command} itemId={item.id} />
       </section>
 
@@ -84,6 +98,13 @@ export default async function ItemDetailPage({ params }: Props) {
 
       {/* Comments */}
       <CommentList itemId={item.id} currentUserId={authUser?.id} />
+
+      {/* Delete (author only) */}
+      {authUser?.id === item.author_id && (
+        <section className="mt-12 flex justify-end border-t border-border pt-6">
+          <DeleteItemButton itemId={item.id} />
+        </section>
+      )}
     </div>
   )
 }

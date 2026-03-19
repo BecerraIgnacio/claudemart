@@ -1,13 +1,34 @@
 import Image from "next/image"
 import Link from "next/link"
 import { Package } from "lucide-react"
-import type { Bundle, BundleWithItems } from "@/types"
+import type { BundleListItem } from "@/lib/supabase/queries/bundles"
 
-type BundleCardProps = {
-  bundle: Bundle & { author: BundleWithItems["author"]; item_count: number }
+const TYPE_LABELS: Record<string, string> = {
+  agent: "agent",
+  skill: "skill",
+  plugin: "plugin",
+  pack: "pack",
 }
 
-export function BundleCard({ bundle }: BundleCardProps) {
+const TYPE_DOT_COLORS: Record<string, string> = {
+  agent: "bg-orange-400",
+  skill: "bg-blue-400",
+  plugin: "bg-purple-400",
+  pack: "bg-green-400",
+}
+
+function formatTypeBreakdown(type_counts: BundleListItem["type_counts"]): { label: string; dot: string }[] {
+  return Object.entries(type_counts)
+    .filter(([, count]) => count && count > 0)
+    .map(([type, count]) => ({
+      label: `${count} ${TYPE_LABELS[type] ?? type}${count! > 1 ? "s" : ""}`,
+      dot: TYPE_DOT_COLORS[type] ?? "bg-muted-foreground",
+    }))
+}
+
+export function BundleCard({ bundle }: { bundle: BundleListItem }) {
+  const breakdown = formatTypeBreakdown(bundle.type_counts)
+
   return (
     <Link
       href={`/bundle/${bundle.slug}`}
@@ -43,7 +64,30 @@ export function BundleCard({ bundle }: BundleCardProps) {
 
       {/* Headline */}
       <h3 className="text-lg font-semibold text-card-foreground mb-1">{bundle.name}</h3>
-      <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">{bundle.description}</p>
+      <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2 mb-3">{bundle.description}</p>
+
+      {/* Type breakdown */}
+      {breakdown.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2 mb-3">
+          {breakdown.map(({ label, dot }) => (
+            <span key={label} className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <span className={`h-2 w-2 rounded-full ${dot}`} />
+              {label}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {/* Tags */}
+      {bundle.tags?.length > 0 && (
+        <div className="flex flex-wrap gap-1.5">
+          {bundle.tags.slice(0, 3).map((tag) => (
+            <span key={tag} className="inline-flex items-center rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground">
+              {tag}
+            </span>
+          ))}
+        </div>
+      )}
     </Link>
   )
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Space_Mono } from "next/font/google";
+import { StackProvider } from "@/components/stack-provider";
 import "./globals.css";
 
 const spaceMono = Space_Mono({
@@ -23,7 +24,9 @@ export default function RootLayout({
       <body
         className={`${spaceMono.variable} antialiased`}
       >
-        {children}
+        <StackProvider>
+          {children}
+        </StackProvider>
       </body>
     </html>
   );

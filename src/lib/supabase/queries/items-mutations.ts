@@ -72,3 +72,12 @@ export async function createItem(
 
   return item as unknown as Item
 }
+
+export async function deleteItem(client: Client, itemId: string): Promise<void> {
+  const { error } = await client
+    .from('items')
+    .delete()
+    .eq('id', itemId)
+
+  if (error) throw error
+}

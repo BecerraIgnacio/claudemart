@@ -119,7 +119,7 @@ export function PublishForm() {
           Your item is now live on the marketplace.
         </p>
         <Link
-          href={`/items/${slug}`}
+          href={`/item/${slug}`}
           className="inline-flex items-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/80 transition-colors"
         >
           View listing

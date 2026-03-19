@@ -25,7 +25,8 @@ export async function updateSession(request: NextRequest) {
     }
   )
 
-  await supabase.auth.getUser()
+  const { data: { user } } = await supabase.auth.getUser()
+  console.log('Middleware:', request.nextUrl.pathname, 'user:', user?.email ?? 'none', 'cookies:', request.cookies.getAll().filter(c => c.name.includes('auth-token')).map(c => c.name))
 
   return response
 }
