@@ -4,9 +4,16 @@ import { createServerSupabaseClient } from '@/lib/supabase/server'
 import { validateRepo } from '@/lib/github/validate-repo'
 import { fetchRepoContext } from '@/lib/github/fetch-repo-context'
 import { analyzeRepo } from '@/lib/github/analyze-repo'
+import { abuseProtection } from '@/lib/security/config'
+import {
+  countUsageEvents,
+  getLatestUsageEvent,
+  getUtcDayStart,
+  logUsageEvent,
+} from '@/lib/security/usage-events'
 
 const bodySchema = z.object({
-  repo_url: z.string().min(1),
+  repo_url: z.string().trim().min(1).max(300),
 })
 
 export async function POST(request: Request) {
@@ -43,6 +50,48 @@ export async function POST(request: Request) {
     if (existing) {
       return NextResponse.json({ error: 'This repository has already been published.' }, { status: 409 })
     }
+
+    const [dailyUsage, latestAnalyze] = await Promise.all([
+      countUsageEvents({
+        userId: user.id,
+        action: 'publish_analyze',
+        since: getUtcDayStart(),
+      }),
+      getLatestUsageEvent({
+        userId: user.id,
+        action: 'publish_analyze',
+      }),
+    ])
+
+    if (dailyUsage >= abuseProtection.publishAnalyzeDailyLimit) {
+      return NextResponse.json(
+        {
+          error: `Daily analyze limit reached (${abuseProtection.publishAnalyzeDailyLimit}/day). Try again tomorrow.`,
+        },
+        { status: 429 },
+      )
+    }
+
+    if (latestAnalyze?.created_at) {
+      const cooldownMs = abuseProtection.publishAnalyzeCooldownSeconds * 1000
+      const elapsedMs = Date.now() - new Date(latestAnalyze.created_at).getTime()
+
+      if (elapsedMs < cooldownMs) {
+        const remainingSeconds = Math.ceil((cooldownMs - elapsedMs) / 1000)
+        return NextResponse.json(
+          { error: `Wait ${remainingSeconds}s before analyzing another repository.` },
+          { status: 429 },
+        )
+      }
+    }
+
+    await logUsageEvent({
+      userId: user.id,
+      action: 'publish_analyze',
+      metadata: {
+        repo_url: repoUrl,
+      },
+    })
 
     console.log('[analyze] step 3: fetching repo context')
     const context = await fetchRepoContext(owner, repo)

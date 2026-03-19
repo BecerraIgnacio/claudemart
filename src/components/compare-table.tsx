@@ -117,9 +117,10 @@ function AiComparisonSection({ slugs }: { slugs: string[] }) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ slugs }),
     })
-      .then((res) => {
-        if (!res.ok) throw new Error("Failed to generate comparison")
-        return res.json()
+      .then(async (res) => {
+        const payload = await res.json().catch(() => null)
+        if (!res.ok) throw new Error(payload?.error ?? "Failed to generate comparison")
+        return payload
       })
       .then(setData)
       .catch((err) => setError(err.message))

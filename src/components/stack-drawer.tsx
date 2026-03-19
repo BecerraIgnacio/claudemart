@@ -51,7 +51,7 @@ export function StackDrawer() {
 
       {/* Modal */}
       {open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-start justify-center px-4 pb-4 pt-20 sm:pt-24">
           {/* Backdrop */}
           <div
             className="absolute inset-0 bg-black/70 backdrop-blur-md"
@@ -60,7 +60,7 @@ export function StackDrawer() {
 
           {/* Modal content */}
           <div
-            className="relative z-10 w-full max-w-lg max-h-[80vh] flex flex-col rounded-2xl overflow-hidden shadow-2xl"
+            className="relative z-10 flex max-h-[80vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl shadow-2xl transition-transform duration-200 animate-in fade-in-0 slide-in-from-top-4"
             style={{
               background: "linear-gradient(180deg, #131316, #0a0a0c)",
               border: "1px solid rgba(255,255,255,0.08)",

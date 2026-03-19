@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import crypto from 'crypto'
 import { createClient } from '@supabase/supabase-js'
-import { LS_CONFIG } from '@/lib/lemonsqueezy/config'
+import { getLemonSqueezyConfig } from '@/lib/lemonsqueezy/config'
 
 function getServiceClient() {
   return createClient(
@@ -11,7 +11,8 @@ function getServiceClient() {
 }
 
 function verifySignature(rawBody: string, signature: string): boolean {
-  const hmac = crypto.createHmac('sha256', LS_CONFIG.webhookSecret)
+  const { webhookSecret } = getLemonSqueezyConfig()
+  const hmac = crypto.createHmac('sha256', webhookSecret)
   const digest = hmac.update(rawBody).digest('hex')
   return crypto.timingSafeEqual(Buffer.from(digest), Buffer.from(signature))
 }

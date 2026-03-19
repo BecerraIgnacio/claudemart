@@ -4,10 +4,21 @@ import Link from "next/link"
 import { Crown, Lock } from "lucide-react"
 import { usePro } from "@/lib/hooks/use-pro"
 
-export function ProGate({ children, feature }: { children: React.ReactNode; feature: string }) {
+export function ProGate({
+  children,
+  feature,
+  initialIsPro,
+}: {
+  children: React.ReactNode
+  feature: string
+  initialIsPro?: boolean
+}) {
   const { isPro, loading } = usePro()
+  const hasInitialValue = typeof initialIsPro === "boolean"
+  const displayIsPro = hasInitialValue ? initialIsPro : isPro
+  const displayLoading = hasInitialValue ? false : loading
 
-  if (loading) {
+  if (displayLoading) {
     return (
       <div className="flex items-center justify-center py-20">
         <div className="h-6 w-6 animate-spin rounded-full border-2 border-orange-500 border-t-transparent" />
@@ -15,7 +26,7 @@ export function ProGate({ children, feature }: { children: React.ReactNode; feat
     )
   }
 
-  if (!isPro) {
+  if (!displayIsPro) {
     return (
       <div className="mx-auto max-w-md px-4 py-20 text-center">
         <div

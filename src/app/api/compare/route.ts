@@ -1,10 +1,16 @@
 import { NextResponse } from 'next/server'
 import Anthropic from '@anthropic-ai/sdk'
+import { z } from 'zod'
 import { createServerSupabaseClient } from '@/lib/supabase/server'
 import { isUserPro } from '@/lib/supabase/queries/subscriptions'
 import { getItemBySlug } from '@/lib/supabase/queries/items'
+import { abuseProtection } from '@/lib/security/config'
+import { countUsageEvents, getUtcMonthStart, logUsageEvent } from '@/lib/security/usage-events'
 
 const anthropic = new Anthropic()
+const compareRequestSchema = z.object({
+  slugs: z.array(z.string().trim().min(1)).min(2).max(4),
+})
 
 export async function POST(request: Request) {
   const supabase = await createServerSupabaseClient()
@@ -19,17 +25,45 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'PRO subscription required' }, { status: 403 })
   }
 
-  const { slugs } = await request.json()
-  if (!Array.isArray(slugs) || slugs.length < 2 || slugs.length > 4) {
+  const body = await request.json()
+  const parsed = compareRequestSchema.safeParse(body)
+  if (!parsed.success) {
     return NextResponse.json({ error: 'Provide 2-4 item slugs' }, { status: 400 })
   }
 
-  const results = await Promise.all(slugs.map((s: string) => getItemBySlug(supabase, s)))
+  const slugs = Array.from(new Set(parsed.data.slugs))
+  if (slugs.length < 2 || slugs.length > 4) {
+    return NextResponse.json({ error: 'Provide 2-4 unique item slugs' }, { status: 400 })
+  }
+
+  const usage = await countUsageEvents({
+    userId: user.id,
+    action: 'compare',
+    since: getUtcMonthStart(),
+  })
+
+  if (usage >= abuseProtection.compareMonthlyLimit) {
+    return NextResponse.json(
+      { error: `Monthly compare limit reached (${abuseProtection.compareMonthlyLimit}/month).` },
+      { status: 429 },
+    )
+  }
+
+  const results = await Promise.all(slugs.map((slug) => getItemBySlug(supabase, slug)))
   const items = results.filter(Boolean)
 
   if (items.length < 2) {
     return NextResponse.json({ error: 'Items not found' }, { status: 404 })
   }
+
+  await logUsageEvent({
+    userId: user.id,
+    action: 'compare',
+    metadata: {
+      slugs,
+      item_count: items.length,
+    },
+  })
 
   const itemSummaries = items.map((item) => ({
     name: item!.name,
@@ -94,7 +128,10 @@ Return ONLY valid JSON. Be direct and opinionated — help the user decide.`,
       jsonStr = jsonMatch[1]
     }
     const result = JSON.parse(jsonStr.trim())
-    return NextResponse.json(result)
+    return NextResponse.json({
+      ...result,
+      remaining: Math.max(0, abuseProtection.compareMonthlyLimit - usage - 1),
+    })
   } catch {
     return NextResponse.json({ error: 'Failed to parse AI response' }, { status: 500 })
   }

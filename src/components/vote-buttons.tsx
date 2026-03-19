@@ -11,7 +11,7 @@ type Props = {
 }
 
 export function VoteButtons({ itemId, initialCount, initialUserVote }: Props) {
-  const { user } = useUser()
+  const { isAuthenticated } = useUser()
   const [count, setCount] = useState(initialCount)
   const [userVote, setUserVote] = useState<1 | -1 | null>(initialUserVote)
 
@@ -19,7 +19,7 @@ export function VoteButtons({ itemId, initialCount, initialUserVote }: Props) {
     e.preventDefault()
     e.stopPropagation()
 
-    if (!user) {
+    if (!isAuthenticated) {
       window.location.href = '/auth/login'
       return
     }

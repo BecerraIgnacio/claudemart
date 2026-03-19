@@ -2,13 +2,19 @@ import type { Metadata } from "next"
 import { Sparkles } from "lucide-react"
 import { AiSearchForm } from "@/components/ai-search-form"
 import { ProGate } from "@/components/pro-gate"
+import { createServerSupabaseClient } from "@/lib/supabase/server"
+import { isUserPro } from "@/lib/supabase/queries/subscriptions"
 
 export const metadata: Metadata = {
   title: "AI Search — Claude Code Marketplace",
   description: "Describe what you're building and get a personalized stack recommendation",
 }
 
-export default function AiSearchPage() {
+export default async function AiSearchPage() {
+  const client = await createServerSupabaseClient()
+  const { data: { user: authUser } } = await client.auth.getUser()
+  const pro = authUser ? await isUserPro(client, authUser.id) : false
+
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
       <div className="mb-8">
@@ -24,7 +30,7 @@ export default function AiSearchPage() {
         </p>
       </div>
 
-      <ProGate feature="AI Search">
+      <ProGate feature="AI Search" initialIsPro={pro}>
         <AiSearchForm />
       </ProGate>
     </div>

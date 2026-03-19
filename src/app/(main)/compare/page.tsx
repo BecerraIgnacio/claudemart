@@ -88,7 +88,7 @@ export default async function ComparePage({ searchParams }: Props) {
           <CompareTable items={items} />
         </div>
       ) : (
-        <ProGate feature="Compare">
+        <ProGate feature="Compare" initialIsPro={pro}>
           <CompareTable items={items} />
         </ProGate>
       )}

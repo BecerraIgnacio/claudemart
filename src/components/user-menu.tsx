@@ -4,7 +4,6 @@ import { useState, useRef, useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { createClient } from '@/lib/supabase/client'
 import type { User } from '@/types'
 
 export function UserMenu({ user }: { user: User }) {
@@ -23,9 +22,11 @@ export function UserMenu({ user }: { user: User }) {
   }, [])
 
   async function handleSignOut() {
-    const supabase = createClient()
-    await supabase.auth.signOut()
-    router.refresh()
+    const res = await fetch('/api/auth/signout', { method: 'POST' })
+    if (res.ok) {
+      router.refresh()
+      window.location.assign('/')
+    }
   }
 
   return (

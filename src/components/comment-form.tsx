@@ -16,14 +16,14 @@ export function CommentForm({
   parentId?: string
   onCancel?: () => void
 }) {
-  const { user, loading } = useUser()
+  const { isAuthenticated, loading } = useUser()
   const router = useRouter()
   const [body, setBody] = useState("")
   const [submitting, setSubmitting] = useState(false)
 
   if (loading) return null
 
-  if (!user) {
+  if (!isAuthenticated) {
     return (
       <p className="text-sm text-muted-foreground">
         <Link href="/login" className="text-primary underline underline-offset-4 hover:text-primary/80">

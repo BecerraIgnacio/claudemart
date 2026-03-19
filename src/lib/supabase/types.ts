@@ -288,12 +288,178 @@ export type Database = {
           },
         ]
       }
+      subscriptions: {
+        Row: {
+          id: string
+          user_id: string
+          ls_customer_id: string
+          ls_subscription_id: string
+          status: string
+          current_period_end: string
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          ls_customer_id: string
+          ls_subscription_id: string
+          status?: string
+          current_period_end: string
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          ls_customer_id?: string
+          ls_subscription_id?: string
+          status?: string
+          current_period_end?: string
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'subscriptions_user_id_fkey'
+            columns: ['user_id']
+            isOneToOne: true
+            referencedRelation: 'users'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      promo_codes: {
+        Row: {
+          id: string
+          code: string
+          access_type: string
+          duration_days: number | null
+          max_redemptions: number
+          active: boolean
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          code: string
+          access_type: string
+          duration_days?: number | null
+          max_redemptions: number
+          active?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          code?: string
+          access_type?: string
+          duration_days?: number | null
+          max_redemptions?: number
+          active?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      promo_code_redemptions: {
+        Row: {
+          id: string
+          promo_code_id: string
+          user_id: string
+          redeemed_code: string
+          access_type: string
+          current_period_end: string | null
+          redeemed_at: string
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          promo_code_id: string
+          user_id: string
+          redeemed_code: string
+          access_type: string
+          current_period_end?: string | null
+          redeemed_at?: string
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          promo_code_id?: string
+          user_id?: string
+          redeemed_code?: string
+          access_type?: string
+          current_period_end?: string | null
+          redeemed_at?: string
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'promo_code_redemptions_promo_code_id_fkey'
+            columns: ['promo_code_id']
+            isOneToOne: false
+            referencedRelation: 'promo_codes'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'promo_code_redemptions_user_id_fkey'
+            columns: ['user_id']
+            isOneToOne: false
+            referencedRelation: 'users'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      usage_events: {
+        Row: {
+          id: string
+          user_id: string
+          action: string
+          metadata: Json
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          action: string
+          metadata?: Json
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          action?: string
+          metadata?: Json
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'usage_events_user_id_fkey'
+            columns: ['user_id']
+            isOneToOne: false
+            referencedRelation: 'users'
+            referencedColumns: ['id']
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      redeem_promo_code: {
+        Args: {
+          p_user_id: string
+          p_code: string
+        }
+        Returns: {
+          redemption_id: string
+          code: string
+          access_type: string
+          current_period_end: string | null
+          redeemed_at: string
+        }[]
+      }
     }
     Enums: {
       [_ in never]: never
