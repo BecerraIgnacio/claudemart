@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { buildLoginCallbackUrl, buildLoginPath, sanitizeNextPath } from '@/lib/auth/paths'
+import {
+  buildLoginCallbackUrl,
+  buildLoginPath,
+  buildLoginStartPath,
+  sanitizeNextPath,
+} from '@/lib/auth/paths'
 
 describe('auth paths', () => {
   it('keeps safe relative next paths', () => {
@@ -14,6 +19,11 @@ describe('auth paths', () => {
   it('builds login paths with safe next values', () => {
     expect(buildLoginPath('/compare?items=a,b')).toBe('/login?next=%2Fcompare%3Fitems%3Da%2Cb')
     expect(buildLoginPath('https://evil.example.com')).toBe('/login')
+  })
+
+  it('builds login start paths with safe next values', () => {
+    expect(buildLoginStartPath('/compare?items=a,b')).toBe('/api/auth/login?next=%2Fcompare%3Fitems%3Da%2Cb')
+    expect(buildLoginStartPath('https://evil.example.com')).toBe('/api/auth/login')
   })
 
   it('builds callback urls with sanitized next values', () => {
