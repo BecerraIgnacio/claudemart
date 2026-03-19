@@ -33,7 +33,6 @@ export async function POST(request: NextRequest) {
         custom: {
           user_id: user.id,
         },
-        trialLengthDays: 7,
       },
       productOptions: {
         redirectUrl: LS_CONFIG.successUrl,
