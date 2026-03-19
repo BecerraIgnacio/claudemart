@@ -1,13 +1,12 @@
 "use client"
 
 import { useState } from "react"
-import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { usePathname, useSearchParams } from "next/navigation"
 import { useUser } from "@/lib/hooks/use-user"
 import { Textarea } from "@/components/ui/textarea"
 import { Button } from "@/components/ui/button"
-import { buildLoginPath } from "@/lib/auth/paths"
+import { startGitHubSignIn } from "@/lib/auth/start-github-sign-in"
 
 export function CommentForm({
   itemId,
@@ -24,17 +23,23 @@ export function CommentForm({
   const searchParams = useSearchParams()
   const [body, setBody] = useState("")
   const [submitting, setSubmitting] = useState(false)
-  const query = searchParams.toString()
-  const loginPath = buildLoginPath(`${pathname}${query ? `?${query}` : ""}`)
 
   if (loading) return null
 
   if (!isAuthenticated) {
     return (
       <p className="text-sm text-muted-foreground">
-        <Link href={loginPath} className="text-primary underline underline-offset-4 hover:text-primary/80">
+        <button
+          type="button"
+          onClick={() => {
+            const query = searchParams.toString()
+            const next = `${pathname}${query ? `?${query}` : ""}`
+            void startGitHubSignIn(next)
+          }}
+          className="text-primary underline underline-offset-4 hover:text-primary/80"
+        >
           Sign in
-        </Link>{" "}
+        </button>{" "}
         to comment
       </p>
     )

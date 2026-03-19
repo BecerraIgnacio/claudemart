@@ -23,16 +23,6 @@ export function buildLoginPath(next?: string | null) {
   return `/login?next=${encodeURIComponent(safeNext)}`
 }
 
-export function buildLoginStartPath(next?: string | null) {
-  const safeNext = sanitizeNextPath(next)
-
-  if (safeNext === DEFAULT_NEXT_PATH) {
-    return '/api/auth/login'
-  }
-
-  return `/api/auth/login?next=${encodeURIComponent(safeNext)}`
-}
-
 export function buildLoginCallbackUrl(origin: string, next?: string | null) {
   const safeNext = sanitizeNextPath(next)
   const url = new URL('/login/callback', origin)

@@ -1,16 +1,16 @@
 'use client'
 
 import { usePathname, useSearchParams } from 'next/navigation'
-import { buildLoginPath } from '@/lib/auth/paths'
+import { startGitHubSignIn } from '@/lib/auth/start-github-sign-in'
 
 export function AuthButton() {
   const pathname = usePathname()
   const searchParams = useSearchParams()
 
-  function handleSignIn() {
+  async function handleSignIn() {
     const query = searchParams.toString()
     const next = `${pathname}${query ? `?${query}` : ''}`
-    window.location.assign(buildLoginPath(next))
+    await startGitHubSignIn(next)
   }
 
   return (
