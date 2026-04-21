@@ -2,8 +2,10 @@
 
 import type { ReactNode } from "react";
 import type { ItemType } from "@/types";
+import Link from "next/link";
 
 export interface FeaturedCardProps {
+  slug: string;
   name: string;
   type: ItemType;
   typeLabel: string;
@@ -15,88 +17,48 @@ export interface FeaturedCardProps {
   subtitle: string;
 }
 
-const typeColors: Record<ItemType, { bg: string; hoverRing: string; hoverGlow: string }> = {
-  agent: { bg: "bg-orange-600", hoverRing: "rgba(251,146,60,0.2)", hoverGlow: "rgba(251,146,60,0.15)" },
-  skill: { bg: "bg-blue-600", hoverRing: "rgba(96,165,250,0.2)", hoverGlow: "rgba(96,165,250,0.15)" },
-  plugin: { bg: "bg-purple-600", hoverRing: "rgba(192,132,252,0.2)", hoverGlow: "rgba(192,132,252,0.15)" },
-  pack: { bg: "bg-green-600", hoverRing: "rgba(74,222,128,0.2)", hoverGlow: "rgba(74,222,128,0.15)" },
+const typeColors: Record<ItemType, { text: string }> = {
+  agent: { text: "text-orange-400" },
+  skill: { text: "text-blue-400" },
+  plugin: { text: "text-purple-400" },
+  pack: { text: "text-green-400" },
 };
 
 export function FeaturedCard({
+  slug,
   name,
   type,
   typeLabel,
   description,
-  version,
   installs,
-  maxInstalls,
   icon,
-  subtitle,
 }: FeaturedCardProps) {
-  const pct = Math.round((installs / maxInstalls) * 100);
   const colors = typeColors[type];
 
   return (
-    <div
-      className="group flex overflow-hidden rounded-2xl transition-all duration-300 backdrop-blur-md"
-      style={{
-        background: "linear-gradient(180deg, #0f0f11, #0a0a0c)",
-        border: "1px solid rgba(255,255,255,0.05)",
-        boxShadow: "0 0 0 1px rgba(255,255,255,0.03), 0 8px 24px rgba(0,0,0,0.6)",
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.transition = "transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)";
-        e.currentTarget.style.transform = "translateY(-8px) scale(1.02)";
-        e.currentTarget.style.boxShadow = `0 0 0 1px ${colors.hoverRing}, 0 20px 60px rgba(0,0,0,0.9), 0 0 30px ${colors.hoverGlow}`;
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.transition = "transform 0.5s cubic-bezier(0.22, 0.68, 0.35, 1.0), box-shadow 0.5s cubic-bezier(0.22, 0.68, 0.35, 1.0)";
-        e.currentTarget.style.transform = "translateY(0) scale(1)";
-        e.currentTarget.style.boxShadow = "0 0 0 1px rgba(255,255,255,0.03), 0 8px 24px rgba(0,0,0,0.6)";
-      }}
-    >
-      {/* Left sidebar */}
-      <div className={`flex w-44 shrink-0 flex-col justify-between ${colors.bg} p-5 text-white`}>
-        <div>
-          <p className="text-xs font-medium uppercase tracking-wider opacity-80">{typeLabel}</p>
-          <p className="mt-1 text-xl font-bold">{name}</p>
-          <div className="mt-2">{icon}</div>
-        </div>
-        <p className="text-xs opacity-70">{subtitle}</p>
+    <Link href={`/item/${slug}`} className="h-64 bg-surface-container-high rounded-xl p-6 sm:p-8 relative overflow-hidden group hover:bg-surface-bright transition-all cursor-pointer border border-white/5 hover:border-primary/20 hover:shadow-2xl hover:shadow-primary/5 flex flex-col justify-between block">
+      <div className="absolute -right-4 -bottom-4 opacity-5 group-hover:scale-110 transition-transform pointer-events-none">
+        <div className={`scale-[3.0] opacity-50 ${colors.text}`}>{icon}</div>
       </div>
-
-      {/* Right content */}
-      <div className="flex flex-1 flex-col justify-between p-6">
+      
+      <div className="relative z-10 flex flex-col h-full justify-between">
         <div>
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-              Version {version}
-            </span>
-            <span className="text-xs text-muted-foreground">
-              {installs.toLocaleString()} installs
-            </span>
+          <div className={`mb-4 ${colors.text}`}>
+             {icon}
           </div>
-          <h3 className="text-lg font-semibold text-card-foreground mb-2">{name}</h3>
-          <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
+          <h3 className="text-xl sm:text-2xl font-headline font-bold text-white mb-2 group-hover:text-primary transition-colors">{name}</h3>
+          <p className="text-on-surface-variant text-xs sm:text-sm max-w-[240px] line-clamp-2">{description}</p>
         </div>
-
-        <div className="mt-4 flex items-end justify-between">
-          {/* Progress bar */}
-          <div className="flex-1 mr-4">
-            <div className="h-1.5 w-full rounded-full bg-muted">
-              <div
-                className={`h-1.5 rounded-full ${colors.bg} transition-all`}
-                style={{ width: `${pct}%` }}
-              />
-            </div>
-            <p className="mt-1 text-xs text-muted-foreground">{pct}% of goal</p>
-          </div>
-
-          <button className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/80">
-            + Add
-          </button>
+        
+        <div className="flex items-center justify-between mt-4">
+          <span className={`text-[10px] sm:text-xs font-mono flex items-center gap-2 ${colors.text} uppercase`}>
+            {typeLabel}
+          </span>
+          <span className="text-[10px] font-mono text-on-surface-variant bg-surface-container px-2 py-1 rounded">
+             {installs.toLocaleString()} INSTALLS
+          </span>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }

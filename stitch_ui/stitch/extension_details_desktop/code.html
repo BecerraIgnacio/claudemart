@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Neural Marketplace - Extension Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=Fira+Code:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary-fixed": "#001835",
+            "inverse-on-surface": "#4d556b",
+            "on-secondary": "#2b0065",
+            "on-primary": "#005762",
+            "error-dim": "#d7383b",
+            "primary-fixed": "#00e3fd",
+            "inverse-primary": "#006976",
+            "surface-container-lowest": "#000000",
+            "surface-container": "#0f1930",
+            "on-primary-fixed": "#003840",
+            "tertiary-fixed-dim": "#65a4ff",
+            "primary-fixed-dim": "#00d4ec",
+            "secondary-fixed-dim": "#d0b8ff",
+            "error-container": "#9f0519",
+            "surface-container-highest": "#192540",
+            "primary-container": "#00e3fd",
+            "on-primary-container": "#004d57",
+            "on-background": "#dee5ff",
+            "primary-dim": "#00d4ec",
+            "inverse-surface": "#faf8ff",
+            "secondary-container": "#6001d1",
+            "on-error-container": "#ffa8a3",
+            "outline-variant": "#40485d",
+            "outline": "#6d758c",
+            "secondary": "#af88ff",
+            "surface-bright": "#1f2b49",
+            "surface-variant": "#192540",
+            "on-tertiary": "#002a55",
+            "surface-container-low": "#091328",
+            "secondary-fixed": "#dcc9ff",
+            "tertiary-fixed": "#80b2ff",
+            "on-secondary-fixed-variant": "#6514d6",
+            "on-surface-variant": "#a3aac4",
+            "secondary-dim": "#8a4cfc",
+            "error": "#ff716c",
+            "tertiary": "#70aaff",
+            "on-tertiary-fixed-variant": "#003971",
+            "surface-tint": "#81ecff",
+            "on-secondary-container": "#e1d0ff",
+            "on-tertiary-container": "#001d3f",
+            "surface": "#060e20",
+            "tertiary-container": "#599cf9",
+            "on-surface": "#dee5ff",
+            "surface-container-high": "#141f38",
+            "on-primary-fixed-variant": "#005762",
+            "background": "#060e20",
+            "tertiary-dim": "#5c9ffc",
+            "on-secondary-fixed": "#430097",
+            "surface-dim": "#060e20",
+            "primary": "#81ecff",
+            "on-error": "#490006"
+          },
+          fontFamily: {
+            "headline": ["Space Grotesk"],
+            "body": ["Inter"],
+            "label": ["Inter"],
+            "mono": ["Fira Code"]
+          },
+          borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-effect {
+      backdrop-filter: blur(20px);
+      background: rgba(25, 37, 64, 0.4);
+    }
+    .cyan-glow {
+      box-shadow: 0px 20px 40px rgba(129, 236, 255, 0.06);
+    }
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30 selection:text-primary-fixed">
+<!-- TopNavBar Implementation -->
+<header class="flex justify-between items-center px-10 h-16 w-full fixed top-0 z-50 bg-[#060e20]/80 backdrop-blur-xl border-b border-white/10">
+<div class="flex items-center gap-8">
+<div class="text-2xl font-bold bg-gradient-to-br from-cyan-300 to-cyan-500 bg-clip-text text-transparent font-headline tracking-tight">
+        Neural Marketplace
+      </div>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-slate-400 font-medium hover:text-cyan-300 transition-colors duration-200" href="#">Docs</a>
+<a class="text-slate-400 font-medium hover:text-cyan-300 transition-colors duration-200" href="#">API</a>
+<a class="text-slate-400 font-medium hover:text-cyan-300 transition-colors duration-200" href="#">Changelog</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm" data-icon="search">search</span>
+<input class="bg-surface-container-lowest border-none border-b border-outline-variant/15 text-sm rounded-lg pl-10 pr-4 py-2 w-64 focus:ring-0 focus:border-primary transition-all" placeholder="Search extensions..." type="text"/>
+</div>
+<button class="p-2 text-slate-400 hover:text-cyan-300 scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-cyan-300 scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-lg overflow-hidden border border-outline-variant/20">
+<img alt="Developer Profile" data-alt="Cyberpunk style developer profile avatar circle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGtBPSkMrPw5EQGB327EN5z0b4An01tdrhDsZAWJZtztJaHHhq8LsmRFzHEi5NtYk3hwX0OWUehBms02pme1_uwVzwt3VG4wg7lD8WZodxKsh2Kas0gqH-JyDpvEI1VaVDn-rUBU-okoxlmrxJ9aK2aSCfQhwllS4-iwuTp1Gwj9bYq8YshC7-84NzO1nKBGWs5Q-1H55Y1L3_g1REw4QMXGZBX6oaXCBT5LpKtbvRYBF1dqiZIjxAuwGT8azlCvuFHEG1CLj-VCWn"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar Implementation -->
+<aside class="h-screen w-64 fixed left-0 top-0 pt-16 flex flex-col border-r border-white/5 bg-[#091328] font-['Inter'] text-sm antialiased z-40 hidden lg:flex">
+<div class="px-6 py-8">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined" data-icon="terminal" data-weight="fill" style="font-variation-settings: 'FILL' 1;">terminal</span>
+</div>
+<div>
+<div class="text-lg font-black text-white tracking-widest uppercase">Neural Shell</div>
+<div class="text-[10px] text-on-surface-variant uppercase tracking-tighter">v2.4.0-stable</div>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 bg-white/5 text-cyan-400 border-r-2 border-cyan-400 active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="grid_view">grid_view</span>
+<span class="font-medium">Catalog</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-400 hover:bg-white/5 hover:text-white transition-all duration-300 active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="package_2">package_2</span>
+<span>Bundles</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-400 hover:bg-white/5 hover:text-white transition-all duration-300 active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="search_check">search_check</span>
+<span>Pro Search</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-400 hover:bg-white/5 hover:text-white transition-all duration-300 active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="group">group</span>
+<span>Community</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-400 hover:bg-white/5 hover:text-white transition-all duration-300 active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-400 hover:bg-white/5 hover:text-white transition-all duration-300 active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="upload_file">upload_file</span>
+<span>Publish</span>
+</a>
+</nav>
+<div class="p-4 mt-auto">
+<button class="w-full py-3 bg-gradient-to-br from-primary to-primary-dim text-on-primary-fixed font-bold rounded-md text-xs uppercase tracking-widest shadow-lg shadow-primary/10">
+        Upgrade to Pro
+      </button>
+<div class="mt-6 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="help_outline">help_outline</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="chat_bubble_outline">chat_bubble_outline</span>
+<span>Feedback</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="lg:pl-64 pt-16 min-h-screen">
+<div class="max-w-7xl mx-auto px-10 py-12">
+<!-- Extension Hero Header -->
+<section class="mb-16 flex flex-col md:flex-row gap-10 items-start">
+<div class="w-32 h-32 rounded-xl bg-surface-container-high p-6 flex items-center justify-center cyan-glow border border-white/5">
+<span class="material-symbols-outlined text-6xl text-primary" data-icon="auto_awesome" data-weight="fill" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="flex-1 space-y-4">
+<div class="flex items-center gap-3">
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase tracking-widest">Verified Publisher</span>
+<span class="text-on-surface-variant font-mono text-xs">v1.8.4-stable</span>
+</div>
+<h1 class="text-5xl font-headline font-bold tracking-tight text-white">Prism Lens: Neural Refactor</h1>
+<p class="text-xl text-on-surface-variant max-w-2xl font-light">Advanced AI-driven code refactoring and architecture visualization for complex distributed systems.</p>
+<div class="flex items-center gap-6 pt-4">
+<button class="px-8 py-3 bg-gradient-to-br from-primary to-primary-dim text-on-primary-fixed font-bold rounded-md scale-95 active:scale-90 transition-transform">
+              Install Extension
+            </button>
+<button class="px-6 py-3 border border-outline-variant/30 text-white font-medium rounded-md hover:bg-surface-bright transition-all">
+              Try in Playground
+            </button>
+</div>
+</div>
+</section>
+<!-- Main Grid Layout -->
+<div class="grid grid-cols-12 gap-12">
+<!-- Left Column: Content & Documentation -->
+<div class="col-span-12 lg:col-span-8 space-y-12">
+<!-- Installation Command Block -->
+<div class="bg-surface-container-lowest rounded-xl p-8 border-l-4 border-primary cyan-glow">
+<h3 class="text-xs font-bold text-primary uppercase tracking-[0.2em] mb-4">Quick Install</h3>
+<div class="flex items-center justify-between bg-surface-container p-4 rounded-lg font-mono text-sm group">
+<span class="text-on-surface/90">neural install --pkg @prism/neural-refactor --force</span>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="content_copy">content_copy</span>
+</button>
+</div>
+</div>
+<!-- Documentation Tabs (Simplified) -->
+<div class="border-b border-outline-variant/10 flex gap-10">
+<button class="pb-4 text-cyan-400 border-b-2 border-cyan-400 font-medium">Overview</button>
+<button class="pb-4 text-slate-400 hover:text-white transition-colors">Documentation</button>
+<button class="pb-4 text-slate-400 hover:text-white transition-colors">Changelog</button>
+<button class="pb-4 text-slate-400 hover:text-white transition-colors">License</button>
+</div>
+<!-- Main Article -->
+<article class="prose prose-invert max-w-none">
+<h2 class="text-2xl font-headline font-semibold text-white mb-6">Autonomous Refactoring for Legacy Cores</h2>
+<p class="text-on-surface-variant leading-relaxed mb-6">
+              Prism Lens utilizes a localized Large Language Model specialized in structural AST (Abstract Syntax Tree) analysis. Unlike generic AI coding assistants, Neural Refactor builds a temporal graph of your codebase, understanding how functions have evolved and proposing optimizations that respect your established architectural patterns.
+            </p>
+<div class="grid grid-cols-2 gap-6 my-10">
+<div class="bg-surface-container-low p-6 rounded-lg border border-white/5">
+<span class="material-symbols-outlined text-primary mb-3" data-icon="bolt">bolt</span>
+<h4 class="text-white font-medium mb-2">Zero-Latency Indexing</h4>
+<p class="text-xs text-on-surface-variant">Background processing using local compute ensures your code never leaves your secure environment.</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-lg border border-white/5">
+<span class="material-symbols-outlined text-secondary mb-3" data-icon="schema">schema</span>
+<h4 class="text-white font-medium mb-2">AST Mapping</h4>
+<p class="text-xs text-on-surface-variant">Visualizes circular dependencies and suggests decoupling strategies in real-time.</p>
+</div>
+</div>
+<h3 class="text-xl font-headline font-medium text-white mb-4">Core Features</h3>
+<ul class="space-y-4 text-on-surface-variant">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-sm mt-1" data-icon="check_circle">check_circle</span>
+<span>Automated migration of CommonJS modules to ESM with 99.8% accuracy.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-sm mt-1" data-icon="check_circle">check_circle</span>
+<span>Dead-code elimination via deep reachability analysis across distributed microservices.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-sm mt-1" data-icon="check_circle">check_circle</span>
+<span>Type inference engine for JavaScript-to-TypeScript conversions.</span>
+</li>
+</ul>
+</article>
+<!-- Screenshots/Media (Editorial Layout) -->
+<div class="space-y-8 py-8">
+<h3 class="text-xs font-bold text-on-surface-variant uppercase tracking-[0.2em]">Interface Previews</h3>
+<div class="grid grid-cols-12 gap-4 h-[400px]">
+<div class="col-span-8 bg-surface-container rounded-xl overflow-hidden border border-white/5 relative group cursor-zoom-in">
+<img alt="UI Dashboard preview" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" data-alt="Dark themed code editor with cyan UI elements" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDw9xPIf6KSEFuHegn1O-QIVaE4pOwb3AehP2ZXb1i47IQ2-U1ECS4O14aYdScFaWQNginPFTViG18WlFpRzRZUXhsMsnlH1iEHRHwlNtQZC3pFP7hloQGyB-ATNEW0sAjXaDbnocOMOV7n3pedXXoajDxIalgIIfj3DmHddZncULt8o8OvilE3bFndEDyhHbnyES2-JliNqaU3dpxwdyYCyGGHijeFq2GEyB08Hr9QJ_yVDkUkReV1mPRZ7Ubp6ky_pF4ecc8Iy1r"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60"></div>
+<div class="absolute bottom-4 left-4 text-xs font-mono text-primary bg-background/80 px-2 py-1 rounded">Visual Dependency Graph</div>
+</div>
+<div class="col-span-4 flex flex-col gap-4">
+<div class="flex-1 bg-surface-container rounded-xl overflow-hidden border border-white/5 relative">
+<img alt="Code snippet" class="w-full h-full object-cover grayscale opacity-50" data-alt="Crisp monospace code on dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgSXsJOHoGudg_Ogl4TJIsM-nwP47znUw4GiJav0kYXLKHN2tWXh6VKDs3kt4-rejt5k9QuIWQ1EGFhrt1JK0r2loiqSGhWFtNq2KZrMppo3K1Ht0mI__DRlC2Y-VPxzu_95s8wTHd934wR4vEZFJLyZrVFtplLH_ZZTKndZPrXFWzHUVnLbBAtouEetsDzF11xl6ERSGm3EWVdCzYOiJDoxvZQ_xpQWY2CAiTnmT67ZZU62pKa-J1zAcHN6K8Jtlw9RLUWnOnhhLO"/>
+</div>
+<div class="flex-1 bg-surface-container rounded-xl overflow-hidden border border-white/5 flex items-center justify-center">
+<span class="material-symbols-outlined text-outline-variant text-4xl" data-icon="add">add</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Stats & Meta -->
+<div class="col-span-12 lg:col-span-4 space-y-8">
+<!-- Quick Stats Bento -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-high p-6 rounded-xl border border-white/5">
+<div class="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest mb-1">Installs</div>
+<div class="text-2xl font-headline font-bold text-white">124,032</div>
+</div>
+<div class="bg-surface-container-high p-6 rounded-xl border border-white/5">
+<div class="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest mb-1">Rating</div>
+<div class="flex items-center gap-1">
+<div class="text-2xl font-headline font-bold text-white">4.9</div>
+<span class="material-symbols-outlined text-primary text-sm" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<div class="col-span-2 bg-surface-container-high p-6 rounded-xl border border-white/5 flex justify-between items-center">
+<div>
+<div class="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest mb-1">Last Update</div>
+<div class="text-white font-medium">14 hours ago</div>
+</div>
+<div class="text-right">
+<div class="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest mb-1">Size</div>
+<div class="text-white font-medium">4.2 MB</div>
+</div>
+</div>
+</div>
+<!-- Project Links -->
+<div class="space-y-3">
+<h4 class="text-xs font-bold text-on-surface-variant uppercase tracking-widest px-2">Resources</h4>
+<a class="flex items-center justify-between p-4 bg-surface-container-low hover:bg-surface-bright rounded-lg border border-white/5 transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary" data-icon="code">code</span>
+<span class="text-sm font-medium">GitHub Repository</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="open_in_new">open_in_new</span>
+</a>
+<a class="flex items-center justify-between p-4 bg-surface-container-low hover:bg-surface-bright rounded-lg border border-white/5 transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary" data-icon="menu_book">menu_book</span>
+<span class="text-sm font-medium">Technical Manual</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="open_in_new">open_in_new</span>
+</a>
+<a class="flex items-center justify-between p-4 bg-surface-container-low hover:bg-surface-bright rounded-lg border border-white/5 transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary" data-icon="shield">shield</span>
+<span class="text-sm font-medium">Security Audit</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="verified_user">verified_user</span>
+</a>
+</div>
+<!-- Community Feedback -->
+<div class="bg-surface-container-low rounded-xl p-8 border border-white/5 space-y-6">
+<div class="flex justify-between items-center">
+<h4 class="text-xs font-bold text-on-surface-variant uppercase tracking-widest">Community</h4>
+<button class="text-[10px] text-primary font-bold uppercase hover:underline">Write Review</button>
+</div>
+<div class="space-y-6">
+<div class="space-y-3">
+<div class="flex justify-between items-start">
+<div class="flex gap-2 items-center">
+<img alt="User" class="w-6 h-6 rounded bg-surface-container-highest" data-alt="Small tech-style user profile thumbnail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaj_Ze4XMTwgjYs6c5UboJEYzYZjX5OtVyM27B5U6VBERJm7KUTU1iZt46_c2xYwwbHUZs9G9OaiE6LlzdrDVTA3FuCBBlGsjB7Yy5GrnGb0enbr36_Vl8xaFEVHijXQUU9y3kgvmjAM2y0Vv3oITJdGo7RRIWE-mji6wV4kZqjaF319wu8r4YU1X0Xn8wZctI0Q4cjGVgLjiyhA_V0nXm2CxoMqUdt0zv8VPTNIaE9_0U0A4dC0JK4a6jXQrdgl7vBzAZWdTKyxmb"/>
+<span class="text-xs font-bold text-white">dev_ops_pioneer</span>
+</div>
+<div class="flex gap-0.5">
+<span class="material-symbols-outlined text-[10px] text-primary" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[10px] text-primary" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[10px] text-primary" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[10px] text-primary" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[10px] text-primary" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                  Saved us weeks of manual work converting our legacy Angular 2 base to React. The AST mapping is scarily accurate.
+                </p>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-start">
+<div class="flex gap-2 items-center">
+<img alt="User" class="w-6 h-6 rounded bg-surface-container-highest" data-alt="Small tech-style user profile thumbnail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvq3wiPkMTxA3D9-Gflv4F1CWHFX1uz_HL8CMCv7H2Ap5TJFmNDEO7Wa8AdLNcArDXfEEPWlOnSpksV6VwuVyHfOwyq-Yd0aOlj85x2YfL35K1DFwC9P1rVxtHmq6GyTK-wUDEDYACoHxqRbVcfxqt45QqRuiO7IxFC_vURP8iAPqLBm30T8y2DNe-qH7Mbqp_z4GG-IGWGxuqAF88eHRwMN0dddQpE-2NH04ZKAnWd9hrNQklM3uNqdrGDcRigx7FT3ddT6_tt3ba"/>
+<span class="text-xs font-bold text-white">null_pointer_wizard</span>
+</div>
+<div class="flex gap-0.5">
+<span class="material-symbols-outlined text-[10px] text-primary" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[10px] text-primary" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[10px] text-primary" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[10px] text-primary" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[10px] text-outline" data-icon="star">star</span>
+</div>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                  Great tool, though the local compute requirement is heavy. Make sure you have at least 32GB RAM for larger repos.
+                </p>
+</div>
+</div>
+<button class="w-full py-3 bg-surface-container-highest text-slate-400 text-xs font-bold rounded hover:bg-surface-bright transition-colors">
+              Read All 432 Reviews
+            </button>
+</div>
+<!-- Tags -->
+<div class="p-2 space-y-4">
+<h4 class="text-xs font-bold text-on-surface-variant uppercase tracking-widest">Categories</h4>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container-high text-primary-dim text-[10px] font-mono rounded-full border border-primary/10">Refactoring</span>
+<span class="px-3 py-1 bg-surface-container-high text-primary-dim text-[10px] font-mono rounded-full border border-primary/10">Architecture</span>
+<span class="px-3 py-1 bg-surface-container-high text-primary-dim text-[10px] font-mono rounded-full border border-primary/10">AI-Models</span>
+<span class="px-3 py-1 bg-surface-container-high text-primary-dim text-[10px] font-mono rounded-full border border-primary/10">Automation</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Version Terminal Footer (Contextual) -->
+<footer class="lg:pl-64 border-t border-white/5 bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto px-10 py-6 flex justify-between items-center">
+<div class="flex items-center gap-6 font-mono text-[10px] text-on-surface-variant">
+<span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Service: Online</span>
+<span>Latent Node: 142.0.4.1</span>
+<span>Environment: Production</span>
+</div>
+<div class="flex items-center gap-8">
+<a class="text-[10px] uppercase font-bold text-slate-500 hover:text-white transition-colors" href="#">Terms of Service</a>
+<a class="text-[10px] uppercase font-bold text-slate-500 hover:text-white transition-colors" href="#">Privacy manifest</a>
+<div class="text-[10px] font-bold text-on-surface-variant">© 2024 NEURAL CORPS</div>
+</div>
+</div>
+</footer>
+</body></html>

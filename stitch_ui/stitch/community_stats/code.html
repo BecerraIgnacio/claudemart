@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Community Stats &amp; Timeline | The Neural Marketplace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-dim": "#8a4cfc",
+                        "outline-variant": "#40485d",
+                        "error-container": "#9f0519",
+                        "surface-variant": "#192540",
+                        "tertiary-container": "#599cf9",
+                        "on-tertiary-fixed-variant": "#003971",
+                        "error": "#ff716c",
+                        "secondary-fixed-dim": "#d0b8ff",
+                        "outline": "#6d758c",
+                        "secondary": "#af88ff",
+                        "on-primary-fixed": "#003840",
+                        "primary-dim": "#00d4ec",
+                        "on-tertiary-container": "#001d3f",
+                        "inverse-surface": "#faf8ff",
+                        "on-primary": "#005762",
+                        "surface-container-low": "#091328",
+                        "on-secondary-fixed-variant": "#6514d6",
+                        "background": "#060e20",
+                        "on-primary-container": "#004d57",
+                        "on-primary-fixed-variant": "#005762",
+                        "on-surface-variant": "#a3aac4",
+                        "on-secondary-container": "#e1d0ff",
+                        "primary-fixed-dim": "#00d4ec",
+                        "on-tertiary-fixed": "#001835",
+                        "secondary-fixed": "#dcc9ff",
+                        "primary-container": "#00e3fd",
+                        "surface": "#060e20",
+                        "error-dim": "#d7383b",
+                        "tertiary-fixed-dim": "#65a4ff",
+                        "primary-fixed": "#00e3fd",
+                        "inverse-primary": "#006976",
+                        "on-error": "#490006",
+                        "secondary-container": "#6001d1",
+                        "surface-dim": "#060e20",
+                        "on-background": "#dee5ff",
+                        "on-surface": "#dee5ff",
+                        "tertiary": "#70aaff",
+                        "on-error-container": "#ffa8a3",
+                        "surface-container-high": "#141f38",
+                        "on-tertiary": "#002a55",
+                        "primary": "#81ecff",
+                        "surface-container-highest": "#192540",
+                        "on-secondary-fixed": "#430097",
+                        "on-secondary": "#2b0065",
+                        "surface-container-lowest": "#000000",
+                        "surface-tint": "#81ecff",
+                        "surface-bright": "#1f2b49",
+                        "inverse-on-surface": "#4d556b",
+                        "tertiary-fixed": "#80b2ff",
+                        "surface-container": "#0f1930",
+                        "tertiary-dim": "#5c9ffc"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(25, 37, 64, 0.4);
+            backdrop-filter: blur(20px);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col selection:bg-primary selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="bg-[#060e20] dark:bg-[#060e20] docked full-width top-0 sticky z-50 shadow-[0px_20px_40px_rgba(129,236,255,0.06)] backdrop-blur-xl bg-opacity-80">
+<div class="flex justify-between items-center w-full px-8 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#00E5FF]" data-icon="terminal">terminal</span>
+<h1 class="text-2xl font-bold tracking-tighter text-[#00E5FF] font-['Space_Grotesk']">The Neural Marketplace</h1>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-[#a3aac4] hover:text-[#00E5FF] transition-colors font-['Space_Grotesk'] text-label-md" href="#">Marketplace</a>
+<a class="text-[#00E5FF] border-b-2 border-[#00E5FF] pb-1 font-['Space_Grotesk'] text-label-md" href="#">Community</a>
+<a class="text-[#a3aac4] hover:text-[#00E5FF] transition-colors font-['Space_Grotesk'] text-label-md" href="#">Developers</a>
+</nav>
+<button class="bg-gradient-to-br from-primary to-primary-dim text-on-primary-fixed px-5 py-2 rounded-md font-medium text-sm hover:opacity-90 transition-all active:scale-95">
+                Connect GitHub
+            </button>
+</div>
+</header>
+<div class="flex flex-1">
+<!-- NavigationDrawer -->
+<aside class="h-full w-64 fixed left-0 top-0 border-r border-[#40485d]/15 bg-[#091328] dark:bg-[#091328] hidden lg:flex flex-col pt-20 z-40">
+<div class="px-6 mb-8">
+<p class="font-['Inter'] text-label-md uppercase tracking-widest text-[#00E5FF] opacity-60">SYSTEM_NAV</p>
+</div>
+<nav class="flex flex-col space-y-1">
+<a class="text-[#a3aac4] flex items-center gap-3 px-6 py-4 hover:bg-[#141f38] hover:text-[#00E5FF] transition-transform duration-200 ease-in-out hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-['Inter'] text-label-md uppercase tracking-widest">Catalog</span>
+</a>
+<a class="text-[#a3aac4] flex items-center gap-3 px-6 py-4 hover:bg-[#141f38] hover:text-[#00E5FF] transition-transform duration-200 ease-in-out hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome_motion">auto_awesome_motion</span>
+<span class="font-['Inter'] text-label-md uppercase tracking-widest">Bundles</span>
+</a>
+<a class="text-[#a3aac4] flex items-center gap-3 px-6 py-4 hover:bg-[#141f38] hover:text-[#00E5FF] transition-transform duration-200 ease-in-out hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="manage_search">manage_search</span>
+<span class="font-['Inter'] text-label-md uppercase tracking-widest">Pro Search</span>
+</a>
+<a class="bg-[#141f38] text-[#00E5FF] font-bold border-l-4 border-[#00E5FF] flex items-center gap-3 px-6 py-4 transition-transform duration-200 ease-in-out hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-['Inter'] text-label-md uppercase tracking-widest">Community</span>
+</a>
+<a class="text-[#a3aac4] flex items-center gap-3 px-6 py-4 hover:bg-[#141f38] hover:text-[#00E5FF] transition-transform duration-200 ease-in-out hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-['Inter'] text-label-md uppercase tracking-widest">Dashboard</span>
+</a>
+<a class="text-[#a3aac4] flex items-center gap-3 px-6 py-4 hover:bg-[#141f38] hover:text-[#00E5FF] transition-transform duration-200 ease-in-out hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="publish">publish</span>
+<span class="font-['Inter'] text-label-md uppercase tracking-widest">Publish</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 lg:ml-64 p-8 lg:p-12 overflow-x-hidden">
+<!-- Header Section -->
+<div class="mb-16">
+<h2 class="font-headline text-5xl lg:text-7xl font-bold tracking-tight text-on-surface mb-4">Network Velocity</h2>
+<div class="flex items-center gap-4 text-on-surface-variant font-body text-lg max-w-2xl">
+<p>Real-time telemetry from the global neural extension ecosystem. Monitor the pulse of the marketplace as developers deploy and iterate.</p>
+</div>
+</div>
+<!-- Bento Grid Stats -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+<!-- Total Extensions -->
+<div class="md:col-span-2 bg-surface-container-high rounded-lg p-8 relative overflow-hidden">
+<div class="relative z-10">
+<p class="text-label-md text-on-surface-variant uppercase tracking-widest mb-1">Total Extensions</p>
+<h3 class="text-4xl font-headline font-bold text-primary mb-4 tracking-tighter">14,802.EXE</h3>
+<div class="flex items-end gap-2 h-16">
+<div class="w-2 bg-primary/20 h-4 rounded-sm"></div>
+<div class="w-2 bg-primary/30 h-8 rounded-sm"></div>
+<div class="w-2 bg-primary/40 h-6 rounded-sm"></div>
+<div class="w-2 bg-primary/50 h-10 rounded-sm"></div>
+<div class="w-2 bg-primary/60 h-14 rounded-sm"></div>
+<div class="w-2 bg-primary h-12 rounded-sm"></div>
+<div class="w-2 bg-primary-dim h-16 rounded-sm"></div>
+<p class="text-xs text-primary font-mono ml-2 pb-1">+12% vs LY</p>
+</div>
+</div>
+<div class="absolute -right-12 -bottom-12 opacity-5">
+<span class="material-symbols-outlined text-[160px]" data-icon="extension">extension</span>
+</div>
+</div>
+<!-- Total Installs -->
+<div class="bg-surface-container-low rounded-lg p-8 flex flex-col justify-between border-b-2 border-primary/20">
+<div>
+<p class="text-label-md text-on-surface-variant uppercase tracking-widest mb-1">Total Installs</p>
+<h3 class="text-4xl font-headline font-bold text-on-surface tracking-tighter">2.4M</h3>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[82%]"></div>
+</div>
+<p class="text-xs text-on-surface-variant font-mono mt-4">82% SYSTEM CAPACITY</p>
+</div>
+<!-- Active Nodes -->
+<div class="bg-surface-container-low rounded-lg p-8 flex flex-col justify-between border-b-2 border-secondary/20">
+<div>
+<p class="text-label-md text-on-surface-variant uppercase tracking-widest mb-1">Active Nodes</p>
+<h3 class="text-4xl font-headline font-bold text-on-surface tracking-tighter">98.2K</h3>
+</div>
+<div class="flex gap-1">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<div class="w-2 h-2 rounded-full bg-secondary/40"></div>
+<div class="w-2 h-2 rounded-full bg-secondary/40"></div>
+<div class="w-2 h-2 rounded-full bg-secondary/40"></div>
+</div>
+<p class="text-xs text-on-surface-variant font-mono mt-4">REAL-TIME STREAMING</p>
+</div>
+</div>
+<!-- Activity Timeline Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+<!-- Activity Feed -->
+<div class="lg:col-span-2 space-y-6">
+<div class="flex justify-between items-center mb-8">
+<h4 class="text-xl font-headline font-bold text-on-surface tracking-tight">System Timeline</h4>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-[10px] font-mono text-primary uppercase">Live Feed</span>
+</div>
+</div>
+<!-- Timeline Item 1 -->
+<div class="relative pl-12 pb-12">
+<div class="absolute left-[19px] top-0 bottom-0 w-px bg-outline-variant/30"></div>
+<div class="absolute left-0 top-1 w-10 h-10 rounded-md bg-surface-container-highest flex items-center justify-center border border-outline-variant/20 z-10">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="publish">publish</span>
+</div>
+<div class="bg-surface-container-low p-6 rounded-lg hover:bg-surface-container-high transition-colors group">
+<div class="flex justify-between items-start mb-2">
+<span class="font-mono text-[10px] text-primary bg-primary/10 px-2 py-0.5 rounded">NEW PUBLISH</span>
+<span class="text-[10px] text-on-surface-variant font-mono">2m ago</span>
+</div>
+<h5 class="text-lg font-bold text-on-surface group-hover:text-primary transition-colors">NeuralOptimizer v2.4.0</h5>
+<p class="text-on-surface-variant text-sm mt-2 leading-relaxed">Deployed by <span class="text-on-surface font-medium underline decoration-primary/30">@cyber_scribe</span>. This update introduces a 40% reduction in token latency for LLM inference hooks.</p>
+<div class="mt-4 flex gap-3">
+<button class="text-[10px] font-mono uppercase tracking-wider text-on-surface-variant hover:text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="bolt">bolt</span> Inspect
+                                </button>
+<button class="text-[10px] font-mono uppercase tracking-wider text-on-surface-variant hover:text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="share">share</span> Fork
+                                </button>
+</div>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative pl-12 pb-12">
+<div class="absolute left-[19px] top-0 bottom-0 w-px bg-outline-variant/30"></div>
+<div class="absolute left-0 top-1 w-10 h-10 rounded-md bg-surface-container-highest flex items-center justify-center border border-outline-variant/20 z-10">
+<span class="material-symbols-outlined text-secondary text-xl" data-icon="thumb_up" style="font-variation-settings: 'FILL' 1;">thumb_up</span>
+</div>
+<div class="bg-surface-container-low p-6 rounded-lg hover:bg-surface-container-high transition-colors group">
+<div class="flex justify-between items-start mb-2">
+<span class="font-mono text-[10px] text-secondary bg-secondary/10 px-2 py-0.5 rounded">UPVOTE SPIKE</span>
+<span class="text-[10px] text-on-surface-variant font-mono">14m ago</span>
+</div>
+<p class="text-on-surface text-md font-medium"><span class="text-secondary">@kernel_panic</span> and 42 others upvoted <span class="text-on-surface font-bold italic">"Rust-to-Wasm Compiler Proxy"</span></p>
+<div class="mt-4 p-4 bg-surface-container-lowest rounded-md">
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-mono text-on-surface-variant uppercase">Community Sentiment</span>
+<span class="text-[10px] font-mono text-secondary">Strong Buy</span>
+</div>
+<div class="w-full bg-outline-variant/20 h-0.5 mt-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[94%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Timeline Item 3 -->
+<div class="relative pl-12">
+<div class="absolute left-0 top-1 w-10 h-10 rounded-md bg-surface-container-highest flex items-center justify-center border border-outline-variant/20 z-10">
+<span class="material-symbols-outlined text-tertiary text-xl" data-icon="forum">forum</span>
+</div>
+<div class="bg-surface-container-low p-6 rounded-lg hover:bg-surface-container-high transition-colors group">
+<div class="flex justify-between items-start mb-2">
+<span class="font-mono text-[10px] text-tertiary bg-tertiary/10 px-2 py-0.5 rounded">DISCUSSION</span>
+<span class="text-[10px] text-on-surface-variant font-mono">45m ago</span>
+</div>
+<div class="flex gap-4 items-start">
+<div class="w-8 h-8 rounded bg-surface-container-highest flex-shrink-0">
+<img alt="" class="w-full h-full object-cover rounded" data-alt="Developer profile avatar image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAerbCJhokGmmEtroYDcp5xVa0yBTOU8M4N3f8uoAk_XNh05MZyppgd0MItlhLUTYBfP2mplUE9zq6T3jAUhuwux6PDXKAqW33uBm6lSkVa9HDRnBvBbY6_0QYP0K5uzs6rlhMHixjAwhvlGK0eZOxA1UtosQY5OOuZBNnsANZCjCmNoRTo2c_FnI_dADN13jCBWJXW9PIjRlN_orIjkR8MQ_ioZnzz0QOv1OFXSzjBrB0OnW9OfwQdw6u-it2YRUWfcvnVGf1ZU48H"/>
+</div>
+<div>
+<p class="text-sm text-on-surface italic leading-relaxed">"Is anyone else seeing intermittent timeouts with the new GraphQL hook? It seems to persist specifically on edge nodes in EU-West-1."</p>
+<p class="text-[10px] font-mono text-on-surface-variant mt-2">-- debug_dave joined the thread</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar Metadata -->
+<div class="space-y-8">
+<!-- Top Contributors -->
+<div class="bg-surface-container-low rounded-lg p-6">
+<h4 class="text-xs font-mono uppercase tracking-widest text-on-surface-variant mb-6 border-b border-outline-variant/15 pb-2">High-Velocity Nodes</h4>
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary/10 flex items-center justify-center rounded-sm">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="person">person</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">@void_pointer</p>
+<p class="text-[10px] text-on-surface-variant">12 Deploys this week</p>
+</div>
+</div>
+<span class="text-primary font-mono text-xs">840 XP</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-secondary/10 flex items-center justify-center rounded-sm">
+<span class="material-symbols-outlined text-secondary text-lg" data-icon="person">person</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">@async_queen</p>
+<p class="text-[10px] text-on-surface-variant">8 Deploys this week</p>
+</div>
+</div>
+<span class="text-secondary font-mono text-xs">720 XP</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-tertiary/10 flex items-center justify-center rounded-sm">
+<span class="material-symbols-outlined text-tertiary text-lg" data-icon="person">person</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">@null_byte</p>
+<p class="text-[10px] text-on-surface-variant">5 Deploys this week</p>
+</div>
+</div>
+<span class="text-tertiary font-mono text-xs">610 XP</span>
+</div>
+</div>
+</div>
+<!-- Market Trends -->
+<div class="bg-surface-container-high rounded-lg p-6 border border-primary/5">
+<h4 class="text-xs font-mono uppercase tracking-widest text-primary mb-6">Trending Categories</h4>
+<div class="flex flex-wrap gap-2">
+<span class="bg-surface-container-highest px-3 py-1.5 rounded-sm text-[10px] font-mono text-on-surface-variant hover:text-primary cursor-pointer border border-outline-variant/10">#DATA-PIPELINE</span>
+<span class="bg-surface-container-highest px-3 py-1.5 rounded-sm text-[10px] font-mono text-on-surface-variant hover:text-primary cursor-pointer border border-outline-variant/10">#LLM-OBSERVABILITY</span>
+<span class="bg-primary/10 px-3 py-1.5 rounded-sm text-[10px] font-mono text-primary cursor-pointer border border-primary/20">#VECTOR-SEARCH</span>
+<span class="bg-surface-container-highest px-3 py-1.5 rounded-sm text-[10px] font-mono text-on-surface-variant hover:text-primary cursor-pointer border border-outline-variant/10">#WASM-RUNTIME</span>
+<span class="bg-surface-container-highest px-3 py-1.5 rounded-sm text-[10px] font-mono text-on-surface-variant hover:text-primary cursor-pointer border border-outline-variant/10">#EDGE-COMPUTE</span>
+</div>
+</div>
+<!-- Network Load Visual -->
+<div class="bg-surface-container-lowest rounded-lg p-6 border border-outline-variant/10">
+<div class="flex justify-between items-center mb-4">
+<span class="text-[10px] font-mono text-on-surface-variant uppercase">Network Load</span>
+<span class="text-[10px] font-mono text-primary">Normal</span>
+</div>
+<div class="grid grid-cols-10 gap-1">
+<div class="h-4 bg-primary/60 rounded-[1px]"></div>
+<div class="h-4 bg-primary rounded-[1px]"></div>
+<div class="h-4 bg-primary/40 rounded-[1px]"></div>
+<div class="h-4 bg-primary/20 rounded-[1px]"></div>
+<div class="h-4 bg-primary/80 rounded-[1px]"></div>
+<div class="h-4 bg-primary rounded-[1px]"></div>
+<div class="h-4 bg-primary/40 rounded-[1px]"></div>
+<div class="h-4 bg-primary/50 rounded-[1px]"></div>
+<div class="h-4 bg-primary/30 rounded-[1px]"></div>
+<div class="h-4 bg-primary/10 rounded-[1px]"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full border-t border-[#40485d]/15 bg-[#060e20] dark:bg-[#060e20] mt-auto">
+<div class="flex justify-between items-center px-12 py-8 w-full">
+<p class="font-['JetBrains_Mono'] text-[10px] uppercase opacity-50 text-[#a3aac4]">© 2024 NEURAL_MARKETPLACE.EXE</p>
+<div class="flex gap-8">
+<a class="font-['JetBrains_Mono'] text-[10px] uppercase opacity-50 text-[#a3aac4] hover:text-[#00E5FF] underline decoration-dotted" href="#">Docs</a>
+<a class="font-['JetBrains_Mono'] text-[10px] uppercase opacity-50 text-[#a3aac4] hover:text-[#00E5FF] underline decoration-dotted" href="#">API</a>
+<a class="font-['JetBrains_Mono'] text-[10px] uppercase opacity-50 text-[#a3aac4] hover:text-[#00E5FF] underline decoration-dotted" href="#">Security</a>
+<a class="font-['JetBrains_Mono'] text-[10px] uppercase opacity-50 text-[#a3aac4] hover:text-[#00E5FF] underline decoration-dotted" href="#">Status</a>
+</div>
+</div>
+</footer>
+</body></html>

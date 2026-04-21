@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary-fixed": "#001835",
+              "inverse-on-surface": "#4d556b",
+              "on-secondary": "#2b0065",
+              "on-primary": "#005762",
+              "error-dim": "#d7383b",
+              "primary-fixed": "#00e3fd",
+              "inverse-primary": "#006976",
+              "surface-container-lowest": "#000000",
+              "surface-container": "#0f1930",
+              "on-primary-fixed": "#003840",
+              "tertiary-fixed-dim": "#65a4ff",
+              "primary-fixed-dim": "#00d4ec",
+              "secondary-fixed-dim": "#d0b8ff",
+              "error-container": "#9f0519",
+              "surface-container-highest": "#192540",
+              "primary-container": "#00e3fd",
+              "on-primary-container": "#004d57",
+              "on-background": "#dee5ff",
+              "primary-dim": "#00d4ec",
+              "inverse-surface": "#faf8ff",
+              "secondary-container": "#6001d1",
+              "on-error-container": "#ffa8a3",
+              "outline-variant": "#40485d",
+              "outline": "#6d758c",
+              "secondary": "#af88ff",
+              "surface-bright": "#1f2b49",
+              "surface-variant": "#192540",
+              "on-tertiary": "#002a55",
+              "surface-container-low": "#091328",
+              "secondary-fixed": "#dcc9ff",
+              "tertiary-fixed": "#80b2ff",
+              "on-secondary-fixed-variant": "#6514d6",
+              "on-surface-variant": "#a3aac4",
+              "secondary-dim": "#8a4cfc",
+              "error": "#ff716c",
+              "tertiary": "#70aaff",
+              "on-tertiary-fixed-variant": "#003971",
+              "surface-tint": "#81ecff",
+              "on-secondary-container": "#e1d0ff",
+              "on-tertiary-container": "#001d3f",
+              "surface": "#060e20",
+              "tertiary-container": "#599cf9",
+              "on-surface": "#dee5ff",
+              "surface-container-high": "#141f38",
+              "on-primary-fixed-variant": "#005762",
+              "background": "#060e20",
+              "tertiary-dim": "#5c9ffc",
+              "on-secondary-fixed": "#430097",
+              "surface-dim": "#060e20",
+              "primary": "#81ecff",
+              "on-error": "#490006"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"],
+              "mono": ["JetBrains Mono"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-panel {
+        background: rgba(25, 37, 64, 0.4);
+        backdrop-filter: blur(20px);
+      }
+      .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center px-10 h-16 w-full fixed top-0 z-50 bg-[#060e20]/80 backdrop-blur-xl border-b border-white/10 shadow-[0px_20px_40px_rgba(129,236,255,0.06)]">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-bold bg-gradient-to-br from-cyan-300 to-cyan-500 bg-clip-text text-transparent font-headline tracking-tight">Neural Marketplace</span>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-slate-400 font-medium hover:text-cyan-300 transition-colors duration-200" href="#">Docs</a>
+<a class="text-slate-400 font-medium hover:text-cyan-300 transition-colors duration-200" href="#">API</a>
+<a class="text-slate-400 font-medium hover:text-cyan-300 transition-colors duration-200" href="#">Changelog</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors cursor-pointer">notifications</span>
+<div class="absolute -top-1 -right-1 w-2 h-2 bg-primary rounded-full"></div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer">settings</span>
+<div class="w-8 h-8 rounded-lg overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="Developer Profile Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmSpbMkzpDgSSlm1kjKbVKUz2x2VYKbclLuoLJkWmC1p_0cs9VD3P_5gTWsFr1XpeAap4wy1Upb2gS8JRv7L-QQvz2ylgfVpmALDrjR-THCfXDnGxWXu5EY2vpxVj7bsCvFLrOteP0Fv8R9ZSz-K6rtXPwNN1hobtwnCoqD3SDaM1D3qI7gTWsVA5Pq9ITr_cThloFSRvj4pz9xujb0TqAZIhEx25CNStJD6j1LdSoLC4VGfClJtqPPI-x8s3xQRkG6aPsrP7dNkkO"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 pt-16 flex flex-col bg-[#091328] border-r border-white/5 font-['Inter'] text-sm antialiased z-40 hidden md:flex">
+<div class="p-6">
+<div class="flex flex-col gap-1 mb-8">
+<span class="text-lg font-black text-white tracking-widest uppercase">Neural Shell</span>
+<span class="text-[10px] text-on-surface-variant/60 font-mono tracking-tighter">v2.4.0-stable</span>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:bg-white/5 hover:text-white transition-all duration-300 rounded-md" href="#">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+<span>Catalog</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:bg-white/5 hover:text-white transition-all duration-300 rounded-md" href="#">
+<span class="material-symbols-outlined text-[20px]">package_2</span>
+<span>Bundles</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-white/5 text-cyan-400 border-r-2 border-cyan-400 transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-[20px]">search_check</span>
+<span>Pro Search</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:bg-white/5 hover:text-white transition-all duration-300 rounded-md" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Community</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:bg-white/5 hover:text-white transition-all duration-300 rounded-md" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:bg-white/5 hover:text-white transition-all duration-300 rounded-md" href="#">
+<span class="material-symbols-outlined text-[20px]">upload_file</span>
+<span>Publish</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-6 space-y-4">
+<button class="w-full py-2 bg-gradient-to-br from-primary to-primary-dim text-on-primary-fixed font-semibold rounded-md text-xs tracking-wide uppercase shadow-[0px_10px_20px_rgba(129,236,255,0.1)]">
+                Upgrade to Pro
+            </button>
+<div class="flex flex-col gap-1 border-t border-white/5 pt-4">
+<a class="flex items-center gap-3 px-3 py-1.5 text-on-surface-variant hover:text-white text-xs transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">help_outline</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-1.5 text-on-surface-variant hover:text-white text-xs transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">chat_bubble_outline</span>
+<span>Feedback</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="pl-64 pt-16 min-h-screen bg-surface">
+<div class="max-w-[1400px] mx-auto p-10 space-y-12">
+<!-- Hero Section: Describe your project -->
+<section class="relative space-y-8">
+<div class="max-w-3xl">
+<h1 class="text-5xl font-headline font-bold text-white mb-4 leading-tight">Pro AI Search</h1>
+<p class="text-on-surface-variant text-lg leading-relaxed">
+                        Describe your technical requirements, architectural constraints, and desired outcomes. Our neural engine will synthesize the optimal extension stack for your project.
+                    </p>
+</div>
+<!-- Recessed Search Area -->
+<div class="bg-surface-container-low p-1 rounded-xl shadow-2xl">
+<div class="bg-surface-container-lowest rounded-lg p-6 space-y-4">
+<textarea class="w-full bg-transparent border-none focus:ring-0 text-primary font-mono text-sm min-h-[120px] resize-none placeholder:text-outline/40" placeholder="// E.g. Building a high-throughput financial data pipeline using Rust. Need extensions for real-time validation, cold-storage archiving, and Prometheus-compatible metrics. Limit latency to &lt;50ms."></textarea>
+<div class="flex justify-between items-center border-t border-outline-variant/10 pt-4">
+<div class="flex gap-4">
+<span class="flex items-center gap-1.5 text-xs text-on-surface-variant/60 font-mono">
+<span class="material-symbols-outlined text-[16px]">memory</span> Context: 4096 tokens
+                                </span>
+<span class="flex items-center gap-1.5 text-xs text-on-surface-variant/60 font-mono">
+<span class="material-symbols-outlined text-[16px]">verified</span> Model: Neural-3.5-Turbo
+                                </span>
+</div>
+<button class="px-6 py-2 bg-primary text-on-primary-fixed rounded-md font-bold flex items-center gap-2 hover:bg-primary-fixed transition-colors">
+<span>Synthesize Stack</span>
+<span class="material-symbols-outlined">auto_awesome</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Tradeoff Analysis Section -->
+<section class="space-y-6">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="text-2xl font-headline font-bold text-white">Tradeoff Analysis</h2>
+<p class="text-on-surface-variant text-sm mt-1">Side-by-side technical evaluation and AI insights</p>
+</div>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container-high text-primary-dim text-[10px] font-bold uppercase rounded border border-primary/10 tracking-widest">Extension A</span>
+<span class="px-3 py-1 bg-surface-container-high text-secondary text-[10px] font-bold uppercase rounded border border-secondary/10 tracking-widest">Extension B</span>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-6 items-start">
+<!-- Extension A -->
+<div class="col-span-12 lg:col-span-5 bg-surface-container-high rounded-xl overflow-hidden border border-outline-variant/5">
+<div class="p-6 bg-surface-bright/30 border-b border-outline-variant/10 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-primary-container/20 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">terminal</span>
+</div>
+<div>
+<h3 class="font-bold text-lg">HyperStream Pro</h3>
+<p class="text-xs text-on-surface-variant">by NeuralLabs • v1.4.2</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-white">close</span>
+</div>
+<div class="p-6 space-y-6">
+<div class="space-y-2">
+<div class="flex justify-between text-xs mb-1">
+<span class="text-on-surface-variant">Ease of Integration</span>
+<span class="text-primary">92%</span>
+</div>
+<div class="h-1 bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[92%]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs mb-1">
+<span class="text-on-surface-variant">Resource Efficiency</span>
+<span class="text-primary">78%</span>
+</div>
+<div class="h-1 bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[78%]"></div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-4">
+<div class="bg-surface-container-lowest p-3 rounded-lg border-b border-primary/20">
+<p class="text-[10px] uppercase text-on-surface-variant tracking-widest font-bold mb-1">Throughput</p>
+<p class="text-xl font-headline font-bold">12.4 GB/s</p>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-lg border-b border-primary/20">
+<p class="text-[10px] uppercase text-on-surface-variant tracking-widest font-bold mb-1">Latency p99</p>
+<p class="text-xl font-headline font-bold">4.2 ms</p>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Insights Column -->
+<div class="col-span-12 lg:col-span-2 flex flex-col items-center justify-center py-10 relative">
+<div class="w-px h-full bg-gradient-to-b from-transparent via-outline-variant/30 to-transparent absolute"></div>
+<div class="z-10 bg-surface p-4 rounded-full border border-outline-variant/20 shadow-[0_0_30px_rgba(129,236,255,0.1)]">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div class="mt-8 text-center space-y-4 px-2">
+<div class="space-y-1">
+<p class="text-[10px] text-primary-dim font-bold tracking-tighter uppercase">AI Perspective</p>
+<p class="text-xs text-on-surface leading-snug italic">"HyperStream wins on velocity, while DataForge offers superior schema strictness."</p>
+</div>
+<button class="text-xs font-bold text-secondary-dim hover:text-secondary underline underline-offset-4 decoration-secondary/30 transition-all">View Details</button>
+</div>
+</div>
+<!-- Extension B -->
+<div class="col-span-12 lg:col-span-5 bg-surface-container-high rounded-xl overflow-hidden border border-outline-variant/5">
+<div class="p-6 bg-surface-bright/30 border-b border-outline-variant/10 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-secondary-container/20 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">database</span>
+</div>
+<div>
+<h3 class="font-bold text-lg">DataForge SQL</h3>
+<p class="text-xs text-on-surface-variant">by OpenForge • v0.9.8-rc</p>
+</div>
+</div>
+<button class="text-xs text-primary font-bold px-3 py-1 rounded bg-primary/5 border border-primary/20">Swap</button>
+</div>
+<div class="p-6 space-y-6">
+<div class="space-y-2">
+<div class="flex justify-between text-xs mb-1">
+<span class="text-on-surface-variant">Ease of Integration</span>
+<span class="text-secondary">64%</span>
+</div>
+<div class="h-1 bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[64%]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs mb-1">
+<span class="text-on-surface-variant">Resource Efficiency</span>
+<span class="text-secondary">95%</span>
+</div>
+<div class="h-1 bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[95%]"></div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-4">
+<div class="bg-surface-container-lowest p-3 rounded-lg border-b border-secondary/20">
+<p class="text-[10px] uppercase text-on-surface-variant tracking-widest font-bold mb-1">Throughput</p>
+<p class="text-xl font-headline font-bold text-on-surface-variant">8.1 GB/s</p>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-lg border-b border-secondary/20">
+<p class="text-[10px] uppercase text-on-surface-variant tracking-widest font-bold mb-1">Latency p99</p>
+<p class="text-xl font-headline font-bold text-on-surface-variant">15.0 ms</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Recommendations Grid -->
+<section class="space-y-6">
+<div class="flex items-center gap-4">
+<h2 class="text-2xl font-headline font-bold text-white">Suggested Stack</h2>
+<div class="h-px flex-1 bg-gradient-to-r from-outline-variant/30 to-transparent"></div>
+<span class="text-xs font-mono text-on-surface-variant">MATCH_SCORE: 0.982</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="group bg-surface-container-high p-6 rounded-xl hover:bg-surface-bright transition-all duration-300 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-primary cursor-pointer">open_in_new</span>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="px-2 py-1 bg-secondary-container text-on-secondary-container text-[10px] font-bold rounded">CORE</div>
+<span class="text-[10px] font-mono text-primary bg-primary/10 px-2 rounded-full border border-primary/20">99% MATCH</span>
+</div>
+<div>
+<h4 class="font-bold text-lg mb-1 group-hover:text-primary transition-colors">RustStream Core</h4>
+<p class="text-sm text-on-surface-variant line-clamp-2">Low-level networking primitives for asynchronous binary protocol handling.</p>
+</div>
+<div class="flex flex-wrap gap-2 pt-2">
+<span class="text-[10px] px-2 py-0.5 bg-surface-container-lowest text-on-surface-variant rounded border border-outline-variant/10">memory-safe</span>
+<span class="text-[10px] px-2 py-0.5 bg-surface-container-lowest text-on-surface-variant rounded border border-outline-variant/10">zero-copy</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group bg-surface-container-high p-6 rounded-xl hover:bg-surface-bright transition-all duration-300 relative overflow-hidden">
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="px-2 py-1 bg-surface-container-lowest text-on-surface-variant text-[10px] font-bold rounded">OBSERVABILITY</div>
+<span class="text-[10px] font-mono text-primary bg-primary/10 px-2 rounded-full border border-primary/20">94% MATCH</span>
+</div>
+<div>
+<h4 class="font-bold text-lg mb-1 group-hover:text-primary transition-colors">Telemetry Node</h4>
+<p class="text-sm text-on-surface-variant line-clamp-2">Native Prometheus scraping and OTLP export with zero performance overhead.</p>
+</div>
+<div class="flex flex-wrap gap-2 pt-2">
+<span class="text-[10px] px-2 py-0.5 bg-surface-container-lowest text-on-surface-variant rounded border border-outline-variant/10">open-telemetry</span>
+<span class="text-[10px] px-2 py-0.5 bg-surface-container-lowest text-on-surface-variant rounded border border-outline-variant/10">grafana</span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group bg-surface-container-high p-6 rounded-xl hover:bg-surface-bright transition-all duration-300 relative overflow-hidden">
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="px-2 py-1 bg-surface-container-lowest text-on-surface-variant text-[10px] font-bold rounded">SECURITY</div>
+<span class="text-[10px] font-mono text-primary bg-primary/10 px-2 rounded-full border border-primary/20">87% MATCH</span>
+</div>
+<div>
+<h4 class="font-bold text-lg mb-1 group-hover:text-primary transition-colors">GuardRail AI</h4>
+<p class="text-sm text-on-surface-variant line-clamp-2">Dynamic payload inspection using WASM-based regular expression filters.</p>
+</div>
+<div class="flex flex-wrap gap-2 pt-2">
+<span class="text-[10px] px-2 py-0.5 bg-surface-container-lowest text-on-surface-variant rounded border border-outline-variant/10">wasm</span>
+<span class="text-[10px] px-2 py-0.5 bg-surface-container-lowest text-on-surface-variant rounded border border-outline-variant/10">sandbox</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Version Terminal Block -->
+<footer class="mt-auto">
+<div class="bg-surface-container-highest p-4 rounded-lg font-mono text-[11px] text-on-surface-variant/70 flex flex-col gap-2 border border-outline-variant/5">
+<div class="flex justify-between items-center">
+<span class="text-primary-dim uppercase tracking-widest font-bold">Extension Versioning Log</span>
+<span>Session Hash: 0x9f2a4e5d...</span>
+</div>
+<div class="space-y-1">
+<p>&gt; Fetching latest manifests for HyperStream Pro... [SUCCESS]</p>
+<p>&gt; Comparing AST nodes for 'Ease of Integration' heuristic... [92.4% MATCH]</p>
+<p>&gt; Synthesizing architectural tradeoffs... [READY]</p>
+</div>
+</div>
+</footer>
+</div>
+</main>
+<!-- FAB Suppression: This is a search page, no FAB as per instructions for non-primary screens -->
+</body></html>

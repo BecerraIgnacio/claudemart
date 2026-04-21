@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Neural Marketplace - Public Catalog</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-dim": "#8a4cfc",
+                        "outline-variant": "#40485d",
+                        "error-container": "#9f0519",
+                        "surface-variant": "#192540",
+                        "tertiary-container": "#599cf9",
+                        "on-tertiary-fixed-variant": "#003971",
+                        "error": "#ff716c",
+                        "secondary-fixed-dim": "#d0b8ff",
+                        "outline": "#6d758c",
+                        "secondary": "#af88ff",
+                        "on-primary-fixed": "#003840",
+                        "primary-dim": "#00d4ec",
+                        "on-tertiary-container": "#001d3f",
+                        "inverse-surface": "#faf8ff",
+                        "on-primary": "#005762",
+                        "surface-container-low": "#091328",
+                        "on-secondary-fixed-variant": "#6514d6",
+                        "background": "#060e20",
+                        "on-primary-container": "#004d57",
+                        "on-primary-fixed-variant": "#005762",
+                        "on-surface-variant": "#a3aac4",
+                        "on-secondary-container": "#e1d0ff",
+                        "primary-fixed-dim": "#00d4ec",
+                        "on-tertiary-fixed": "#001835",
+                        "secondary-fixed": "#dcc9ff",
+                        "primary-container": "#00e3fd",
+                        "surface": "#060e20",
+                        "error-dim": "#d7383b",
+                        "tertiary-fixed-dim": "#65a4ff",
+                        "primary-fixed": "#00e3fd",
+                        "inverse-primary": "#006976",
+                        "on-error": "#490006",
+                        "secondary-container": "#6001d1",
+                        "surface-dim": "#060e20",
+                        "on-background": "#dee5ff",
+                        "on-surface": "#dee5ff",
+                        "tertiary": "#70aaff",
+                        "on-error-container": "#ffa8a3",
+                        "surface-container-high": "#141f38",
+                        "on-tertiary": "#002a55",
+                        "primary": "#81ecff",
+                        "surface-container-highest": "#192540",
+                        "on-secondary-fixed": "#430097",
+                        "on-secondary": "#2b0065",
+                        "surface-container-lowest": "#000000",
+                        "surface-tint": "#81ecff",
+                        "surface-bright": "#1f2b49",
+                        "inverse-on-surface": "#4d556b",
+                        "tertiary-fixed": "#80b2ff",
+                        "surface-container": "#0f1930",
+                        "tertiary-dim": "#5c9ffc"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            backdrop-filter: blur(40px);
+            background-color: rgba(25, 37, 64, 0.4);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary-fixed overflow-x-hidden">
+<!-- Navigation Drawer -->
+<aside class="h-full w-64 fixed left-0 top-0 border-r border-outline-variant/15 bg-surface-container-low z-[60] hidden md:flex flex-col pt-20">
+<div class="px-6 mb-8">
+<h2 class="font-headline text-label-md uppercase tracking-widest text-primary font-bold">SYSTEM_NAV</h2>
+</div>
+<nav class="flex flex-col">
+<a class="bg-surface-container-high text-primary font-bold border-l-4 border-primary px-6 py-4 flex items-center gap-3 transition-transform duration-200 ease-in-out hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-label text-label-md uppercase tracking-widest">Catalog</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-3 px-6 py-4 transition-transform duration-200 ease-in-out hover:translate-x-1 hover:bg-surface-container-high hover:text-primary" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome_motion">auto_awesome_motion</span>
+<span class="font-label text-label-md uppercase tracking-widest">Bundles</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-3 px-6 py-4 transition-transform duration-200 ease-in-out hover:translate-x-1 hover:bg-surface-container-high hover:text-primary" href="#">
+<span class="material-symbols-outlined" data-icon="manage_search">manage_search</span>
+<span class="font-label text-label-md uppercase tracking-widest">Pro Search</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-3 px-6 py-4 transition-transform duration-200 ease-in-out hover:translate-x-1 hover:bg-surface-container-high hover:text-primary" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label text-label-md uppercase tracking-widest">Community</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-3 px-6 py-4 transition-transform duration-200 ease-in-out hover:translate-x-1 hover:bg-surface-container-high hover:text-primary" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label text-label-md uppercase tracking-widest">Dashboard</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-3 px-6 py-4 transition-transform duration-200 ease-in-out hover:translate-x-1 hover:bg-surface-container-high hover:text-primary" href="#">
+<span class="material-symbols-outlined" data-icon="publish">publish</span>
+<span class="font-label text-label-md uppercase tracking-widest">Publish</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<div class="md:ml-64 flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="docked full-width top-0 sticky z-50 bg-background/80 backdrop-blur-xl flex justify-between items-center w-full px-8 py-4 shadow-[0px_20px_40px_rgba(129,236,255,0.06)]">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="terminal">terminal</span>
+<h1 class="text-2xl font-bold tracking-tighter text-primary font-headline">The Neural Marketplace</h1>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-primary border-b-2 border-primary pb-1 font-label text-label-md tracking-widest uppercase" href="#">Explore</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label text-label-md tracking-widest uppercase" href="#">Docs</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label text-label-md tracking-widest uppercase" href="#">Changelog</a>
+</div>
+<button class="bg-gradient-to-br from-primary to-primary-dim text-on-primary-fixed px-5 py-2 rounded-md font-bold text-sm transition-all duration-300 active:scale-95 hover:shadow-[0_0_20px_rgba(0,229,255,0.3)]">
+                Connect GitHub
+            </button>
+</header>
+<main class="flex-grow p-8 max-w-7xl mx-auto w-full">
+<!-- Hero Search & Pro AI CTA Section -->
+<section class="mb-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<div class="lg:col-span-7">
+<h2 class="font-headline text-5xl font-bold tracking-tight mb-6 leading-tight">
+                        Power up <span class="text-primary">Claude Code</span> with custom logic units.
+                    </h2>
+<div class="relative group">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+</div>
+<input class="w-full bg-surface-container-lowest border-0 border-b border-outline-variant/30 py-6 pl-14 pr-6 focus:ring-0 focus:border-primary transition-all text-lg placeholder:text-outline-variant" placeholder="Search extensions, agents, or CLI plugins..." type="text"/>
+</div>
+</div>
+<!-- Pro Search CTA -->
+<div class="lg:col-span-5 relative group">
+<div class="absolute -inset-0.5 bg-gradient-to-r from-primary/50 to-secondary/50 rounded-xl blur opacity-30 group-hover:opacity-60 transition duration-1000"></div>
+<div class="relative bg-surface-container-high p-8 rounded-xl border border-outline-variant/20 flex flex-col h-full overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-8xl" data-icon="manage_search">manage_search</span>
+</div>
+<div class="mb-4 flex items-center gap-2">
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 text-[10px] font-bold rounded uppercase tracking-tighter">New Feature</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-2">Pro AI Search</h3>
+<p class="text-on-surface-variant text-sm mb-6 max-w-xs">Use natural language to find the exact extension for your specific codebase architecture and stack.</p>
+<button class="mt-auto w-fit px-6 py-2.5 bg-surface-bright border border-primary/30 text-primary font-bold rounded-md hover:bg-primary hover:text-on-primary-fixed transition-all flex items-center gap-2">
+<span>Try Semantic Search</span>
+<span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Categories Horizontal Scroll -->
+<section class="mb-12">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline text-xl font-bold tracking-tight">Core Categories</h3>
+<div class="flex gap-2">
+<button class="p-2 rounded-full hover:bg-surface-container-high text-on-surface-variant"><span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span></button>
+<button class="p-2 rounded-full hover:bg-surface-container-high text-on-surface-variant"><span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span></button>
+</div>
+</div>
+<div class="flex gap-4 overflow-x-auto hide-scrollbar pb-4 -mx-4 px-4">
+<div class="flex-shrink-0 w-48 p-6 rounded-lg bg-surface-container-low border border-outline-variant/10 hover:border-primary/40 transition-all cursor-pointer group">
+<span class="material-symbols-outlined text-primary mb-4 block text-3xl" data-icon="smart_toy">smart_toy</span>
+<span class="font-headline font-bold text-lg block">Agents</span>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-widest">124 Units</span>
+</div>
+<div class="flex-shrink-0 w-48 p-6 rounded-lg bg-surface-container-low border border-outline-variant/10 hover:border-primary/40 transition-all cursor-pointer group">
+<span class="material-symbols-outlined text-secondary mb-4 block text-3xl" data-icon="psychology">psychology</span>
+<span class="font-headline font-bold text-lg block">Skills</span>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-widest">89 Units</span>
+</div>
+<div class="flex-shrink-0 w-48 p-6 rounded-lg bg-surface-container-low border border-outline-variant/10 hover:border-primary/40 transition-all cursor-pointer group">
+<span class="material-symbols-outlined text-tertiary mb-4 block text-3xl" data-icon="extension">extension</span>
+<span class="font-headline font-bold text-lg block">Plugins</span>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-widest">312 Units</span>
+</div>
+<div class="flex-shrink-0 w-48 p-6 rounded-lg bg-surface-container-low border border-outline-variant/10 hover:border-primary/40 transition-all cursor-pointer group">
+<span class="material-symbols-outlined text-primary-dim mb-4 block text-3xl" data-icon="package_2">package_2</span>
+<span class="font-headline font-bold text-lg block">Packs</span>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-widest">42 Units</span>
+</div>
+<div class="flex-shrink-0 w-48 p-6 rounded-lg bg-surface-container-low border border-outline-variant/10 hover:border-primary/40 transition-all cursor-pointer group">
+<span class="material-symbols-outlined text-outline mb-4 block text-3xl" data-icon="apps">apps</span>
+<span class="font-headline font-bold text-lg block">Utilities</span>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-widest">201 Units</span>
+</div>
+</div>
+</section>
+<!-- Featured & Trending Bento Grid -->
+<section class="mb-12">
+<div class="flex items-center gap-4 mb-8">
+<h3 class="font-headline text-3xl font-bold tracking-tight">Curated Feed</h3>
+<div class="h-px flex-grow bg-outline-variant/15"></div>
+<div class="flex gap-4">
+<button class="text-primary font-bold text-sm tracking-widest uppercase">Featured</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors font-bold text-sm tracking-widest uppercase">Trending</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card 1 (Large Featured) -->
+<div class="md:col-span-2 bg-surface-container-high rounded-xl overflow-hidden flex flex-col md:flex-row border border-outline-variant/10 hover:border-primary/30 transition-all">
+<div class="md:w-2/5 relative h-48 md:h-auto overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Abstract vibrant cyan digital data flowing pattern" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwu4tuUIiAH7CcAW7fPLifUwKQQzyds1kSE_9ib5bEdbr7uQuioRn1M5I7Nji1gb9ER1po4tuTJouppOkMB4oBGaEXPt69ULyVgtwtGS6bFsn-i0Bwn2rHwhHnFSb1BTkIWROMAlx72R8Y-r77xnhNn0_XqOJ_6E6mRhmZjCM3q3qgvRwEeJwHdy3z43dDxTxKDgfa_Ox2AwefjE0O-l4MIGJjgogYAHam8OAXT73zLLxsgdgEGeo2-XgniSaT_QkWkbirA_EzUjci"/>
+<div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-surface-container-high to-transparent"></div>
+</div>
+<div class="p-8 flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-4">
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 text-[10px] font-bold rounded uppercase tracking-tighter">Featured Agent</span>
+<div class="flex items-center text-primary-dim text-xs">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+                                    Verified
+                                </div>
+</div>
+<h4 class="font-headline text-2xl font-bold mb-2">NeuralDebugger.exe</h4>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed">Advanced runtime analysis for Claude Code. Detects memory leaks and race conditions in real-time across your workspace modules.</p>
+<div class="flex items-center gap-6">
+<div class="flex flex-col">
+<span class="font-mono text-lg font-bold">12.4k</span>
+<span class="text-[9px] text-outline uppercase tracking-widest">Installs</span>
+</div>
+<div class="flex flex-col">
+<span class="font-mono text-lg font-bold">1,842</span>
+<span class="text-[9px] text-outline uppercase tracking-widest">Votes</span>
+</div>
+<button class="ml-auto p-3 rounded-md bg-primary/10 text-primary hover:bg-primary hover:text-on-primary-fixed transition-all">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Trending Card 2 -->
+<div class="bg-surface-container-high p-6 rounded-xl border border-outline-variant/10 hover:border-primary/30 transition-all flex flex-col">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 bg-surface-bright rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="schema">schema</span>
+</div>
+<div class="text-right">
+<span class="font-mono text-sm font-bold">4.2k</span>
+<span class="block text-[8px] text-outline uppercase">Active</span>
+</div>
+</div>
+<h4 class="font-headline text-lg font-bold mb-1">StackArchitect</h4>
+<p class="text-on-surface-variant text-xs mb-6 flex-grow">Visualizes codebase dependencies directly in CLI output. Supports TS, Go, and Python.</p>
+<div class="pt-4 border-t border-outline-variant/10 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-xs text-primary" data-icon="thumb_up" style="font-variation-settings: 'FILL' 1;">thumb_up</span>
+<span class="font-mono text-xs">841</span>
+</div>
+<button class="text-[10px] font-bold text-primary uppercase tracking-widest hover:underline">View Details</button>
+</div>
+</div>
+<!-- Trending Card 3 -->
+<div class="bg-surface-container-high p-6 rounded-xl border border-outline-variant/10 hover:border-primary/30 transition-all flex flex-col">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 bg-surface-bright rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary" data-icon="history_edu">history_edu</span>
+</div>
+<div class="text-right">
+<span class="font-mono text-sm font-bold">1.8k</span>
+<span class="block text-[8px] text-outline uppercase">Active</span>
+</div>
+</div>
+<h4 class="font-headline text-lg font-bold mb-1">DocuSync Pro</h4>
+<p class="text-on-surface-variant text-xs mb-6 flex-grow">Automatically keeps README and Wiki docs updated based on code changes. Zero-config.</p>
+<div class="pt-4 border-t border-outline-variant/10 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-xs text-primary" data-icon="thumb_up" style="font-variation-settings: 'FILL' 1;">thumb_up</span>
+<span class="font-mono text-xs">312</span>
+</div>
+<button class="text-[10px] font-bold text-primary uppercase tracking-widest hover:underline">View Details</button>
+</div>
+</div>
+<!-- Trending Card 4 -->
+<div class="bg-surface-container-high p-6 rounded-xl border border-outline-variant/10 hover:border-primary/30 transition-all flex flex-col">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 bg-surface-bright rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-dim" data-icon="security">security</span>
+</div>
+<div class="text-right">
+<span class="font-mono text-sm font-bold">8.9k</span>
+<span class="block text-[8px] text-outline uppercase">Active</span>
+</div>
+</div>
+<h4 class="font-headline text-lg font-bold mb-1">ShieldGuard CI</h4>
+<p class="text-on-surface-variant text-xs mb-6 flex-grow">Scan for secrets and vulnerabilities in your Claude Code interactions before they commit.</p>
+<div class="pt-4 border-t border-outline-variant/10 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-xs text-primary" data-icon="thumb_up" style="font-variation-settings: 'FILL' 1;">thumb_up</span>
+<span class="font-mono text-xs">1.2k</span>
+</div>
+<button class="text-[10px] font-bold text-primary uppercase tracking-widest hover:underline">View Details</button>
+</div>
+</div>
+<!-- Version History / Activity Block -->
+<div class="lg:col-span-3 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/15">
+<div class="flex items-center justify-between mb-4">
+<h5 class="text-[10px] font-bold font-headline uppercase tracking-widest text-on-surface-variant">Real-time Node Status</h5>
+<span class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_#00E5FF]"></span>
+</div>
+<div class="space-y-4 font-mono text-[10px]">
+<div class="flex gap-4 items-start border-l border-primary/20 pl-4 py-1">
+<span class="text-primary-dim">14:02:11</span>
+<span class="text-on-surface">EXT_PUB: "GitFlow_Manager" version 2.4.1 deployed to edge cluster.</span>
+</div>
+<div class="flex gap-4 items-start border-l border-primary/20 pl-4 py-1">
+<span class="text-primary-dim">13:58:45</span>
+<span class="text-on-surface">SYS_UPDATE: Semantic search index rebuilt for "Agent" category.</span>
+</div>
+<div class="flex gap-4 items-start border-l border-primary/20 pl-4 py-1">
+<span class="text-primary-dim">13:44:22</span>
+<span class="text-on-surface">VER_SCAN: 14 extensions verified for Claude 3.5 Sonnet compatibility.</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-outline-variant/15 mt-auto flex justify-between items-center px-12 py-8 bg-background">
+<div class="flex items-center gap-8">
+<span class="font-['JetBrains_Mono'] text-[10px] uppercase opacity-50 text-on-surface-variant">© 2024 NEURAL_MARKETPLACE.EXE</span>
+<nav class="flex gap-6">
+<a class="font-['JetBrains_Mono'] text-[10px] uppercase text-on-surface-variant hover:text-primary underline decoration-dotted" href="#">Docs</a>
+<a class="font-['JetBrains_Mono'] text-[10px] uppercase text-on-surface-variant hover:text-primary underline decoration-dotted" href="#">API</a>
+<a class="font-['JetBrains_Mono'] text-[10px] uppercase text-on-surface-variant hover:text-primary underline decoration-dotted" href="#">Security</a>
+<a class="font-['JetBrains_Mono'] text-[10px] uppercase text-on-surface-variant hover:text-primary underline decoration-dotted" href="#">Status</a>
+</nav>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant/50">
+<span class="material-symbols-outlined text-sm" data-icon="language">language</span>
+<span class="font-['JetBrains_Mono'] text-[10px] uppercase">Node: US-EAST-1</span>
+</div>
+</footer>
+</div>
+</body></html>

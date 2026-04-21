@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-dim": "#8a4cfc",
+                        "outline-variant": "#40485d",
+                        "error-container": "#9f0519",
+                        "surface-variant": "#192540",
+                        "tertiary-container": "#599cf9",
+                        "on-tertiary-fixed-variant": "#003971",
+                        "error": "#ff716c",
+                        "secondary-fixed-dim": "#d0b8ff",
+                        "outline": "#6d758c",
+                        "secondary": "#af88ff",
+                        "on-primary-fixed": "#003840",
+                        "primary-dim": "#00d4ec",
+                        "on-tertiary-container": "#001d3f",
+                        "inverse-surface": "#faf8ff",
+                        "on-primary": "#005762",
+                        "surface-container-low": "#091328",
+                        "on-secondary-fixed-variant": "#6514d6",
+                        "background": "#060e20",
+                        "on-primary-container": "#004d57",
+                        "on-primary-fixed-variant": "#005762",
+                        "on-surface-variant": "#a3aac4",
+                        "on-secondary-container": "#e1d0ff",
+                        "primary-fixed-dim": "#00d4ec",
+                        "on-tertiary-fixed": "#001835",
+                        "secondary-fixed": "#dcc9ff",
+                        "primary-container": "#00e3fd",
+                        "surface": "#060e20",
+                        "error-dim": "#d7383b",
+                        "tertiary-fixed-dim": "#65a4ff",
+                        "primary-fixed": "#00e3fd",
+                        "inverse-primary": "#006976",
+                        "on-error": "#490006",
+                        "secondary-container": "#6001d1",
+                        "surface-dim": "#060e20",
+                        "on-background": "#dee5ff",
+                        "on-surface": "#dee5ff",
+                        "tertiary": "#70aaff",
+                        "on-error-container": "#ffa8a3",
+                        "surface-container-high": "#141f38",
+                        "on-tertiary": "#002a55",
+                        "primary": "#81ecff",
+                        "surface-container-highest": "#192540",
+                        "on-secondary-fixed": "#430097",
+                        "on-secondary": "#2b0065",
+                        "surface-container-lowest": "#000000",
+                        "surface-tint": "#81ecff",
+                        "surface-bright": "#1f2b49",
+                        "inverse-on-surface": "#4d556b",
+                        "tertiary-fixed": "#80b2ff",
+                        "surface-container": "#0f1930",
+                        "tertiary-dim": "#5c9ffc"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #060e20;
+            color: #dee5ff;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-panel {
+            backdrop-filter: blur(40px);
+            background: rgba(25, 37, 64, 0.4);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #81ecff, #00d4ec);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-[#060e20] dark:bg-[#060e20] docked full-width top-0 sticky z-50 shadow-[0px_20px_40px_rgba(129,236,255,0.06)]">
+<div class="flex justify-between items-center w-full px-8 py-4 backdrop-blur-xl bg-opacity-80 bg-[#091328]">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#00E5FF]" data-icon="terminal">terminal</span>
+<h1 class="text-2xl font-bold tracking-tighter text-[#00E5FF] font-['Space_Grotesk']">The Neural Marketplace</h1>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-['Space_Grotesk'] text-display-lg tracking-tight text-[#00E5FF] border-b-2 border-[#00E5FF] pb-1" href="#">Catalog</a>
+<a class="font-['Space_Grotesk'] text-display-lg tracking-tight text-[#a3aac4] hover:text-[#00E5FF] transition-colors" href="#">Bundles</a>
+<a class="font-['Space_Grotesk'] text-display-lg tracking-tight text-[#a3aac4] hover:text-[#00E5FF] transition-colors" href="#">Pro Search</a>
+</nav>
+<button class="bg-gradient-to-br from-primary to-primary-dim px-5 py-2 rounded-md text-on-primary-fixed font-bold hover:opacity-90 active:scale-95 duration-100 ease-in-out">
+                Connect GitHub
+            </button>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- NavigationDrawer -->
+<aside class="hidden lg:flex flex-col h-screen pt-20 bg-[#091328] dark:bg-[#091328] h-full w-64 fixed left-0 top-0 border-r border-[#40485d]/15 z-40">
+<div class="px-6 mb-8">
+<span class="text-[#00E5FF] font-['Inter'] text-label-md uppercase tracking-widest opacity-50">SYSTEM_NAV</span>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="bg-[#141f38] text-[#00E5FF] font-bold border-l-4 border-[#00E5FF] px-6 py-4 flex items-center gap-3 Transition-transform duration-200 ease-in-out hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span> Catalog
+                </a>
+<a class="text-[#a3aac4] flex items-center gap-3 px-6 py-4 hover:bg-[#141f38] hover:text-[#00E5FF] Transition-transform duration-200 ease-in-out hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome_motion">auto_awesome_motion</span> Bundles
+                </a>
+<a class="text-[#a3aac4] flex items-center gap-3 px-6 py-4 hover:bg-[#141f38] hover:text-[#00E5FF] Transition-transform duration-200 ease-in-out hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="manage_search">manage_search</span> Pro Search
+                </a>
+<a class="text-[#a3aac4] flex items-center gap-3 px-6 py-4 hover:bg-[#141f38] hover:text-[#00E5FF] Transition-transform duration-200 ease-in-out hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span> Community
+                </a>
+<a class="text-[#a3aac4] flex items-center gap-3 px-6 py-4 hover:bg-[#141f38] hover:text-[#00E5FF] Transition-transform duration-200 ease-in-out hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span> Dashboard
+                </a>
+<a class="text-[#a3aac4] flex items-center gap-3 px-6 py-4 hover:bg-[#141f38] hover:text-[#00E5FF] Transition-transform duration-200 ease-in-out hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="publish">publish</span> Publish
+                </a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 lg:ml-64 p-8 md:p-12 space-y-12">
+<!-- Hero Extension Detail Section -->
+<section class="grid grid-cols-1 xl:grid-cols-3 gap-12">
+<div class="xl:col-span-2 space-y-8">
+<div class="flex items-start gap-6">
+<div class="w-24 h-24 bg-surface-container-high rounded-xl flex items-center justify-center shadow-lg border border-outline-variant/10">
+<span class="material-symbols-outlined text-5xl text-primary" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div class="space-y-2">
+<div class="flex items-center gap-4">
+<h2 class="text-4xl font-headline font-bold text-on-surface tracking-tight">Claude-Automator Pro</h2>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-1 rounded-sm uppercase tracking-tighter">Verified</span>
+</div>
+<p class="text-on-surface-variant text-lg max-w-2xl font-body leading-relaxed">
+                                Seamlessly integrate Claude Code with your local CI/CD pipelines. This extension provides advanced automation hooks for repetitive development tasks, automated unit testing, and intelligent refactoring triggers.
+                            </p>
+<div class="flex flex-wrap gap-2 pt-2">
+<span class="px-3 py-1 bg-surface-container-highest text-primary-dim text-xs font-mono rounded-full border border-primary/10">#productivity</span>
+<span class="px-3 py-1 bg-surface-container-highest text-primary-dim text-xs font-mono rounded-full border border-primary/10">#automation</span>
+<span class="px-3 py-1 bg-surface-container-highest text-primary-dim text-xs font-mono rounded-full border border-primary/10">#workflow</span>
+</div>
+</div>
+</div>
+<!-- Install Command Section -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border-l-4 border-primary shadow-inner">
+<label class="block text-on-surface-variant text-[10px] font-mono uppercase mb-3 tracking-widest">Install Command</label>
+<div class="flex items-center justify-between bg-surface-container-low px-4 py-3 rounded border border-outline-variant/15">
+<code class="text-primary-dim font-mono text-sm">claude install @neural/automator-pro --global</code>
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="content_copy">content_copy</span>
+<span class="text-[10px] font-bold uppercase">Copy</span>
+</button>
+</div>
+</div>
+<!-- Technical Details / Markdown Simulation -->
+<div class="space-y-6 pt-6">
+<h3 class="text-xl font-headline font-semibold text-on-surface border-b border-outline-variant/10 pb-2">Full Description</h3>
+<div class="text-on-surface-variant font-body leading-relaxed space-y-4">
+<p>Claude-Automator Pro is designed for developers who want to push the boundaries of AI-assisted coding. By leveraging the latest Anthropic APIs via the Claude Code CLI, this extension manages your context window intelligently and executes complex multi-file edits based on natural language commands.</p>
+<ul class="list-disc pl-5 space-y-2 text-sm">
+<li>Automatic generation of boilerplate from local schemas.</li>
+<li>Real-time linting and security scanning via local models.</li>
+<li>Custom git-hook integration for pre-commit sanity checks.</li>
+<li>Integration with GitHub Actions and GitLab CI.</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Stats Sidebar -->
+<div class="space-y-6">
+<div class="bg-surface-container-high p-8 rounded-xl space-y-8 border border-outline-variant/10 shadow-[0px_20px_40px_rgba(0,0,0,0.2)]">
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1">
+<span class="text-on-surface-variant text-[10px] uppercase font-mono">Installs</span>
+<div class="text-2xl font-headline font-bold text-primary">42.8k</div>
+</div>
+<div class="space-y-1">
+<span class="text-on-surface-variant text-[10px] uppercase font-mono">Rating</span>
+<div class="text-2xl font-headline font-bold text-secondary">4.9/5</div>
+</div>
+<div class="space-y-1">
+<span class="text-on-surface-variant text-[10px] uppercase font-mono">Votes</span>
+<div class="text-2xl font-headline font-bold">1,204</div>
+</div>
+<div class="space-y-1">
+<span class="text-on-surface-variant text-[10px] uppercase font-mono">Last Update</span>
+<div class="text-sm font-mono text-on-surface pt-1">2 days ago</div>
+</div>
+</div>
+<div class="space-y-4 pt-4 border-t border-outline-variant/15">
+<a class="flex items-center justify-between text-on-surface-variant hover:text-primary transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-lg" data-icon="link">link</span>
+<span class="text-sm font-medium">GitHub Repository</span>
+</div>
+<span class="material-symbols-outlined text-xs group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<a class="flex items-center justify-between text-on-surface-variant hover:text-primary transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-lg" data-icon="description">description</span>
+<span class="text-sm font-medium">Documentation</span>
+</div>
+<span class="material-symbols-outlined text-xs group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<a class="flex items-center justify-between text-on-surface-variant hover:text-primary transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-lg" data-icon="history">history</span>
+<span class="text-sm font-medium">Changelog (v2.4.1)</span>
+</div>
+<span class="material-symbols-outlined text-xs group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<button class="w-full bg-surface-bright border border-primary/20 hover:border-primary/50 text-primary py-3 rounded-md font-bold text-sm tracking-wide transition-all shadow-[0_0_15px_rgba(129,236,255,0.1)]">
+                            SPONSOR DEVELOPER
+                        </button>
+</div>
+<!-- Version Terminal Component -->
+<div class="bg-surface-container-highest p-4 rounded border border-outline-variant/10">
+<div class="flex items-center gap-2 mb-3">
+<div class="w-2 h-2 rounded-full bg-error animate-pulse"></div>
+<span class="text-[10px] font-mono uppercase text-on-surface-variant">Release Stream</span>
+</div>
+<div class="font-mono text-[11px] space-y-2 opacity-80">
+<div class="text-primary-dim">v2.4.1: [PATCH] Fix context bleed in long files</div>
+<div class="text-on-surface-variant">v2.4.0: [MINOR] Added GitHub Actions hooks</div>
+<div class="text-on-surface-variant">v2.3.9: [PATCH] Performance improvements</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Community Comments Section -->
+<section class="space-y-8 pt-8 border-t border-outline-variant/15">
+<div class="flex items-center justify-between">
+<h3 class="text-2xl font-headline font-bold text-on-surface">Community Feedback</h3>
+<button class="text-primary text-sm font-semibold hover:underline">Write a Review</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Comment 1 -->
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/5 hover:border-outline-variant/20 transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold text-xs">JD</div>
+<div>
+<div class="text-sm font-bold text-on-surface">JsonDerulo.dev</div>
+<div class="text-[10px] text-on-surface-variant uppercase font-mono">Verified User</div>
+</div>
+</div>
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm italic font-body">"The CI/CD hooks are a game changer. I've reduced my manual PR review time by about 30% since automating the initial sanity checks with this extension."</p>
+</div>
+<!-- Comment 2 -->
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/5 hover:border-outline-variant/20 transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-primary font-bold text-xs">SK</div>
+<div>
+<div class="text-sm font-bold text-on-surface">Sarah_K_Codes</div>
+<div class="text-[10px] text-on-surface-variant uppercase font-mono">Maintainer</div>
+</div>
+</div>
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm italic font-body">"Great extension, though I wish there were more presets for TypeScript projects specifically. Solid performance overall."</p>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-[#060e20] dark:bg-[#060e20] w-full border-t border-[#40485d]/15 mt-auto">
+<div class="flex justify-between items-center px-12 py-8 w-full">
+<div class="font-['JetBrains_Mono'] text-[10px] uppercase opacity-50 text-[#a3aac4]">
+                © 2024 NEURAL_MARKETPLACE.EXE
+            </div>
+<div class="flex gap-8">
+<a class="font-['JetBrains_Mono'] text-[10px] uppercase opacity-50 text-[#a3aac4] hover:text-[#00E5FF] underline decoration-dotted" href="#">Docs</a>
+<a class="font-['JetBrains_Mono'] text-[10px] uppercase opacity-50 text-[#a3aac4] hover:text-[#00E5FF] underline decoration-dotted" href="#">API</a>
+<a class="font-['JetBrains_Mono'] text-[10px] uppercase opacity-50 text-[#a3aac4] hover:text-[#00E5FF] underline decoration-dotted" href="#">Security</a>
+<a class="font-['JetBrains_Mono'] text-[10px] uppercase opacity-50 text-[#a3aac4] hover:text-[#00E5FF] underline decoration-dotted" href="#">Status</a>
+</div>
+</div>
+</footer>
+</body></html>

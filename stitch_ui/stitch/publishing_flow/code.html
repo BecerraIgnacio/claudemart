@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Publish to Neural Marketplace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-dim": "#8a4cfc",
+                        "outline-variant": "#40485d",
+                        "error-container": "#9f0519",
+                        "surface-variant": "#192540",
+                        "tertiary-container": "#599cf9",
+                        "on-tertiary-fixed-variant": "#003971",
+                        "error": "#ff716c",
+                        "secondary-fixed-dim": "#d0b8ff",
+                        "outline": "#6d758c",
+                        "secondary": "#af88ff",
+                        "on-primary-fixed": "#003840",
+                        "primary-dim": "#00d4ec",
+                        "on-tertiary-container": "#001d3f",
+                        "inverse-surface": "#faf8ff",
+                        "on-primary": "#005762",
+                        "surface-container-low": "#091328",
+                        "on-secondary-fixed-variant": "#6514d6",
+                        "background": "#060e20",
+                        "on-primary-container": "#004d57",
+                        "on-primary-fixed-variant": "#005762",
+                        "on-surface-variant": "#a3aac4",
+                        "on-secondary-container": "#e1d0ff",
+                        "primary-fixed-dim": "#00d4ec",
+                        "on-tertiary-fixed": "#001835",
+                        "secondary-fixed": "#dcc9ff",
+                        "primary-container": "#00e3fd",
+                        "surface": "#060e20",
+                        "error-dim": "#d7383b",
+                        "tertiary-fixed-dim": "#65a4ff",
+                        "primary-fixed": "#00e3fd",
+                        "inverse-primary": "#006976",
+                        "on-error": "#490006",
+                        "secondary-container": "#6001d1",
+                        "surface-dim": "#060e20",
+                        "on-background": "#dee5ff",
+                        "on-surface": "#dee5ff",
+                        "tertiary": "#70aaff",
+                        "on-error-container": "#ffa8a3",
+                        "surface-container-high": "#141f38",
+                        "on-tertiary": "#002a55",
+                        "primary": "#81ecff",
+                        "surface-container-highest": "#192540",
+                        "on-secondary-fixed": "#430097",
+                        "on-secondary": "#2b0065",
+                        "surface-container-lowest": "#000000",
+                        "surface-tint": "#81ecff",
+                        "surface-bright": "#1f2b49",
+                        "inverse-on-surface": "#4d556b",
+                        "tertiary-fixed": "#80b2ff",
+                        "surface-container": "#0f1930",
+                        "tertiary-dim": "#5c9ffc"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #060e20;
+            color: #dee5ff;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-panel {
+            background: rgba(25, 37, 64, 0.4);
+            backdrop-filter: blur(40px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-[#060e20] dark:bg-[#060e20] docked full-width top-0 sticky z-50 shadow-[0px_20px_40px_rgba(129,236,255,0.06)]">
+<div class="flex justify-between items-center w-full px-8 py-4 backdrop-blur-xl bg-opacity-80 bg-[#091328]">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#00E5FF]" data-icon="terminal">terminal</span>
+<h1 class="text-2xl font-bold tracking-tighter text-[#00E5FF] font-['Space_Grotesk']">The Neural Marketplace</h1>
+</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-[#a3aac4] hover:text-[#00E5FF] transition-colors font-['Space_Grotesk'] text-label-md" href="#">Catalog</a>
+<a class="text-[#a3aac4] hover:text-[#00E5FF] transition-colors font-['Space_Grotesk'] text-label-md" href="#">Bundles</a>
+<a class="text-[#00E5FF] border-b-2 border-[#00E5FF] pb-1 font-['Space_Grotesk'] text-label-md" href="#">Publish</a>
+</div>
+<button class="bg-[#141f38] text-[#00E5FF] px-4 py-2 rounded hover:bg-[#192540] transition-all duration-300 border border-[#40485d]/30 font-['Space_Grotesk'] text-sm font-bold">
+                Connect GitHub
+            </button>
+</div>
+</header>
+<div class="flex flex-1 relative">
+<!-- NavigationDrawer -->
+<aside class="h-full w-64 fixed left-0 top-0 border-r border-[#40485d]/15 bg-[#091328] dark:bg-[#091328] hidden lg:block z-40">
+<div class="flex flex-col h-screen pt-24">
+<div class="px-6 mb-8">
+<span class="text-[#00E5FF] font-['Space_Grotesk'] font-bold text-xs tracking-widest uppercase opacity-50">SYSTEM_NAV</span>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="text-[#a3aac4] flex items-center gap-3 px-6 py-4 hover:bg-[#141f38] hover:text-[#00E5FF] transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-['Inter'] text-label-md uppercase tracking-widest">Catalog</span>
+</a>
+<a class="text-[#a3aac4] flex items-center gap-3 px-6 py-4 hover:bg-[#141f38] hover:text-[#00E5FF] transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome_motion">auto_awesome_motion</span>
+<span class="font-['Inter'] text-label-md uppercase tracking-widest">Bundles</span>
+</a>
+<a class="text-[#a3aac4] flex items-center gap-3 px-6 py-4 hover:bg-[#141f38] hover:text-[#00E5FF] transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="manage_search">manage_search</span>
+<span class="font-['Inter'] text-label-md uppercase tracking-widest">Pro Search</span>
+</a>
+<a class="text-[#a3aac4] flex items-center gap-3 px-6 py-4 hover:bg-[#141f38] hover:text-[#00E5FF] transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-['Inter'] text-label-md uppercase tracking-widest">Community</span>
+</a>
+<a class="text-[#a3aac4] flex items-center gap-3 px-6 py-4 hover:bg-[#141f38] hover:text-[#00E5FF] transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-['Inter'] text-label-md uppercase tracking-widest">Dashboard</span>
+</a>
+<a class="bg-[#141f38] text-[#00E5FF] font-bold border-l-4 border-[#00E5FF] flex items-center gap-3 px-6 py-4" href="#">
+<span class="material-symbols-outlined" data-icon="publish">publish</span>
+<span class="font-['Inter'] text-label-md uppercase tracking-widest">Publish</span>
+</a>
+</nav>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 lg:ml-64 p-8 md:p-16 flex items-center justify-center">
+<div class="max-w-4xl w-full grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+<!-- Left Content: Editorial Voice -->
+<div class="md:col-span-5 space-y-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-secondary-container text-on-secondary-container rounded text-[10px] font-bold tracking-widest uppercase">
+                        Deployment Phase 01
+                    </div>
+<h2 class="text-5xl font-['Space_Grotesk'] font-bold leading-tight tracking-tighter text-on-surface">
+                        Index Your <span class="text-primary">Intelligence.</span>
+</h2>
+<p class="text-on-surface-variant leading-relaxed font-['Inter'] text-lg pr-4">
+                        Connect your GitHub repository. Our Neural Analyzer will parse your source code, manifest files, and documentation to auto-generate a high-fidelity marketplace profile.
+                    </p>
+<div class="pt-4 space-y-4">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1" data-icon="auto_awesome">auto_awesome</span>
+<div>
+<h4 class="text-sm font-bold text-on-surface">Automated Metadata</h4>
+<p class="text-xs text-on-surface-variant">AI-powered extraction of versioning, dependencies, and license info.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1" data-icon="description">description</span>
+<div>
+<h4 class="text-sm font-bold text-on-surface">README Synthesis</h4>
+<p class="text-xs text-on-surface-variant">Converts markdown into rich editorial marketplace content.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Content: The Interactive Card -->
+<div class="md:col-span-7">
+<div class="glass-panel p-10 rounded-xl border border-outline-variant/15 relative overflow-hidden group shadow-[0px_20px_40px_rgba(0,229,255,0.03)]">
+<!-- Background Glow Decoration -->
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-primary/10 rounded-full blur-[80px] pointer-events-none"></div>
+<div class="relative z-10 space-y-8">
+<div class="space-y-2">
+<label class="text-xs font-['JetBrains_Mono'] uppercase tracking-widest text-on-surface-variant" for="repo-url">Source Repository URL</label>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-on-surface-variant/50 group-focus-within:text-primary transition-colors" data-icon="link">link</span>
+</div>
+<input class="w-full bg-surface-container-lowest border-none border-b border-outline-variant/30 focus:ring-0 focus:border-primary text-on-surface placeholder:text-outline/50 pl-12 py-4 rounded-md transition-all font-['JetBrains_Mono'] text-sm" id="repo-url" placeholder="https://github.com/username/neural-extension" type="text"/>
+</div>
+<p class="text-[10px] text-on-surface-variant/60 italic">Public or private repositories with granted access are supported.</p>
+</div>
+<div class="pt-4">
+<button class="w-full bg-gradient-to-r from-primary to-primary-dim text-on-primary-fixed font-['Space_Grotesk'] font-bold py-4 rounded-md flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all shadow-[0_4px_20px_rgba(0,229,255,0.2)]">
+                                    Analyze Repository
+                                    <span class="material-symbols-outlined text-lg" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-4 border-t border-outline-variant/10">
+<div class="bg-surface-container-high/40 p-3 rounded-md">
+<div class="text-[10px] text-on-surface-variant font-bold uppercase tracking-tighter mb-1">Status</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-xs font-['JetBrains_Mono'] text-on-surface">Ready for sync</span>
+</div>
+</div>
+<div class="bg-surface-container-high/40 p-3 rounded-md">
+<div class="text-[10px] text-on-surface-variant font-bold uppercase tracking-tighter mb-1">Integration</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-xs text-on-surface-variant" data-icon="api">api</span>
+<span class="text-xs font-['JetBrains_Mono'] text-on-surface">v2.4 Core</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footnote / Help -->
+<div class="mt-8 flex justify-center items-center gap-6 text-[10px] font-['JetBrains_Mono'] text-on-surface-variant uppercase tracking-widest opacity-60">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]" data-icon="security">security</span> SSL Encrypted</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]" data-icon="history">history</span> Session Persistent</span>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-[#060e20] dark:bg-[#060e20] w-full border-t border-[#40485d]/15 mt-auto">
+<div class="flex justify-between items-center px-12 py-8 w-full">
+<span class="font-['JetBrains_Mono'] text-[10px] uppercase opacity-50 text-[#a3aac4]">© 2024 NEURAL_MARKETPLACE.EXE</span>
+<div class="flex gap-8">
+<a class="font-['JetBrains_Mono'] text-[10px] uppercase opacity-50 text-[#a3aac4] hover:text-[#00E5FF] underline decoration-dotted transition-all" href="#">Docs</a>
+<a class="font-['JetBrains_Mono'] text-[10px] uppercase opacity-50 text-[#a3aac4] hover:text-[#00E5FF] underline decoration-dotted transition-all" href="#">API</a>
+<a class="font-['JetBrains_Mono'] text-[10px] uppercase opacity-50 text-[#a3aac4] hover:text-[#00E5FF] underline decoration-dotted transition-all" href="#">Security</a>
+<a class="font-['JetBrains_Mono'] text-[10px] uppercase opacity-50 text-[#a3aac4] hover:text-[#00E5FF] underline decoration-dotted transition-all" href="#">Status</a>
+</div>
+</div>
+</footer>
+</body></html>

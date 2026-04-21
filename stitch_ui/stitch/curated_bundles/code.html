@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Curated Bundles | The Neural Marketplace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-dim": "#8a4cfc",
+                        "outline-variant": "#40485d",
+                        "error-container": "#9f0519",
+                        "surface-variant": "#192540",
+                        "tertiary-container": "#599cf9",
+                        "on-tertiary-fixed-variant": "#003971",
+                        "error": "#ff716c",
+                        "secondary-fixed-dim": "#d0b8ff",
+                        "outline": "#6d758c",
+                        "secondary": "#af88ff",
+                        "on-primary-fixed": "#003840",
+                        "primary-dim": "#00d4ec",
+                        "on-tertiary-container": "#001d3f",
+                        "inverse-surface": "#faf8ff",
+                        "on-primary": "#005762",
+                        "surface-container-low": "#091328",
+                        "on-secondary-fixed-variant": "#6514d6",
+                        "background": "#060e20",
+                        "on-primary-container": "#004d57",
+                        "on-primary-fixed-variant": "#005762",
+                        "on-surface-variant": "#a3aac4",
+                        "on-secondary-container": "#e1d0ff",
+                        "primary-fixed-dim": "#00d4ec",
+                        "on-tertiary-fixed": "#001835",
+                        "secondary-fixed": "#dcc9ff",
+                        "primary-container": "#00e3fd",
+                        "surface": "#060e20",
+                        "error-dim": "#d7383b",
+                        "tertiary-fixed-dim": "#65a4ff",
+                        "primary-fixed": "#00e3fd",
+                        "inverse-primary": "#006976",
+                        "on-error": "#490006",
+                        "secondary-container": "#6001d1",
+                        "surface-dim": "#060e20",
+                        "on-background": "#dee5ff",
+                        "on-surface": "#dee5ff",
+                        "tertiary": "#70aaff",
+                        "on-error-container": "#ffa8a3",
+                        "surface-container-high": "#141f38",
+                        "on-tertiary": "#002a55",
+                        "primary": "#81ecff",
+                        "surface-container-highest": "#192540",
+                        "on-secondary-fixed": "#430097",
+                        "on-secondary": "#2b0065",
+                        "surface-container-lowest": "#000000",
+                        "surface-tint": "#81ecff",
+                        "surface-bright": "#1f2b49",
+                        "inverse-on-surface": "#4d556b",
+                        "tertiary-fixed": "#80b2ff",
+                        "surface-container": "#0f1930",
+                        "tertiary-dim": "#5c9ffc"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"],
+                        "mono": ["JetBrains Mono"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(20, 31, 56, 0.6);
+            backdrop-filter: blur(20px);
+        }
+        body {
+            background-color: #060e20;
+            color: #dee5ff;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar -->
+<header class="bg-[#060e20] dark:bg-[#060e20] docked full-width top-0 sticky z-50 shadow-[0px_20px_40px_rgba(129,236,255,0.06)]">
+<div class="flex justify-between items-center w-full px-8 py-4 backdrop-blur-xl bg-opacity-80 bg-[#091328]">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#00E5FF] dark:text-[#81ecff] text-2xl">terminal</span>
+<h1 class="text-[#00E5FF] dark:text-[#81ecff] text-2xl font-bold tracking-tighter font-['Space_Grotesk']">The Neural Marketplace</h1>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-[#a3aac4] hover:text-[#00E5FF] transition-colors font-['Space_Grotesk'] text-label-md tracking-tight" href="#">Catalog</a>
+<a class="text-[#00E5FF] border-b-2 border-[#00E5FF] pb-1 font-['Space_Grotesk'] text-label-md tracking-tight" href="#">Bundles</a>
+<a class="text-[#a3aac4] hover:text-[#00E5FF] transition-colors font-['Space_Grotesk'] text-label-md tracking-tight" href="#">Pro Search</a>
+</nav>
+<button class="bg-gradient-to-br from-primary to-primary-dim text-on-primary-fixed px-5 py-2 rounded-md font-bold text-sm transition-all active:scale-95 duration-100 ease-in-out">
+                Connect GitHub
+            </button>
+</div>
+</header>
+<div class="flex">
+<!-- NavigationDrawer -->
+<aside class="h-full w-64 fixed left-0 top-0 border-r border-[#40485d]/15 bg-[#091328] dark:bg-[#091328] z-40 hidden lg:block">
+<div class="flex flex-col h-screen pt-24">
+<div class="px-6 mb-8">
+<span class="font-['Inter'] text-label-md uppercase tracking-widest text-on-surface-variant opacity-50">SYSTEM_NAV</span>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="text-[#a3aac4] flex items-center gap-3 px-6 py-4 hover:bg-[#141f38] hover:text-[#00E5FF] transition-transform duration-200 ease-in-out hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-['Inter'] text-label-md uppercase tracking-widest">Catalog</span>
+</a>
+<a class="bg-[#141f38] text-[#00E5FF] font-bold border-l-4 border-[#00E5FF] flex items-center gap-3 px-6 py-4 transition-transform duration-200 ease-in-out translate-x-1" href="#">
+<span class="material-symbols-outlined">auto_awesome_motion</span>
+<span class="font-['Inter'] text-label-md uppercase tracking-widest">Bundles</span>
+</a>
+<a class="text-[#a3aac4] flex items-center gap-3 px-6 py-4 hover:bg-[#141f38] hover:text-[#00E5FF] transition-transform duration-200 ease-in-out hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">manage_search</span>
+<span class="font-['Inter'] text-label-md uppercase tracking-widest">Pro Search</span>
+</a>
+<a class="text-[#a3aac4] flex items-center gap-3 px-6 py-4 hover:bg-[#141f38] hover:text-[#00E5FF] transition-transform duration-200 ease-in-out hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-['Inter'] text-label-md uppercase tracking-widest">Community</span>
+</a>
+<a class="text-[#a3aac4] flex items-center gap-3 px-6 py-4 hover:bg-[#141f38] hover:text-[#00E5FF] transition-transform duration-200 ease-in-out hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-['Inter'] text-label-md uppercase tracking-widest">Dashboard</span>
+</a>
+<a class="text-[#a3aac4] flex items-center gap-3 px-6 py-4 hover:bg-[#141f38] hover:text-[#00E5FF] transition-transform duration-200 ease-in-out hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">publish</span>
+<span class="font-['Inter'] text-label-md uppercase tracking-widest">Publish</span>
+</a>
+</nav>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 lg:ml-64 p-8 md:p-12 lg:p-16 min-h-screen">
+<!-- Hero Section -->
+<section class="mb-20 max-w-5xl">
+<div class="mb-4 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-mono text-[10px] uppercase tracking-tighter">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+                    Live Network Updates
+                </div>
+<h2 class="font-headline text-display-lg text-primary leading-none mb-6 font-bold tracking-tight">Curated Bundles</h2>
+<p class="text-on-surface-variant text-xl max-w-2xl font-light leading-relaxed">
+                    Accelerate your workflow with pre-configured collections of MCP tools. Audited for security and optimized for high-performance agentic workflows.
+                </p>
+</section>
+<!-- Bundles Grid (Asymmetric Bento-inspired) -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+<!-- Bundle Card 1: The Architect -->
+<div class="glass-card rounded-lg p-8 flex flex-col group hover:shadow-[0px_20px_40px_rgba(129,236,255,0.06)] transition-all border border-outline-variant/15">
+<div class="flex justify-between items-start mb-10">
+<div>
+<span class="text-secondary font-mono text-xs uppercase tracking-widest mb-2 block">Premium Workflow</span>
+<h3 class="text-2xl font-bold font-headline text-on-surface group-hover:text-primary transition-colors">The Architect</h3>
+</div>
+<div class="h-12 w-12 rounded-md bg-surface-bright flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">architecture</span>
+</div>
+</div>
+<div class="space-y-4 mb-10 flex-grow">
+<p class="text-on-surface-variant text-sm">A foundational kit for building scalable TypeScript microservices with built-in observability.</p>
+<div class="flex flex-wrap gap-2">
+<span class="bg-surface-container-highest px-3 py-1 rounded text-[10px] font-mono border border-outline-variant/20">@mcp/prisma-gen</span>
+<span class="bg-surface-container-highest px-3 py-1 rounded text-[10px] font-mono border border-outline-variant/20">@mcp/otel-trace</span>
+<span class="bg-surface-container-highest px-3 py-1 rounded text-[10px] font-mono border border-outline-variant/20">@mcp/zod-router</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-md mb-6 border-b border-primary/30">
+<div class="flex justify-between items-center mb-2">
+<span class="text-[10px] uppercase font-mono text-on-surface-variant opacity-60">Install Command</span>
+<span class="material-symbols-outlined text-xs text-on-surface-variant cursor-pointer hover:text-primary">content_copy</span>
+</div>
+<code class="text-primary-dim font-mono text-xs">claude install @mcp/architect-bundle</code>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-surface-container-high" data-alt="Creator Avatar Male" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-xsQL9V1TvLARQXumfOVC7jfGvqjKmHy4L4ZKYZQNP2tcFEGJjjhC3rrSesW2vqcHwlGEvmuuiI4E8p_1qQ5Q2T9-SMMtjPxr51e7Lxhho6u7YHUhMwGNYXFnNIpDDOPZTK1UM56uWJM9JH38iD-R4SUdu1pelXlImAvaHZqXRRUKGcKI5_iM-mM5vo1QlZyNl1NrTMX-Lqr51qeEVj-wkecrEeW73DmusasZmRO-JFBwmoy2gXr5h0rpGC-OcnXd1PU4UWa9uDf5"/>
+<img class="w-8 h-8 rounded-full border-2 border-surface-container-high" data-alt="Creator Avatar Female" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaEn_zxHH3XRefc5cVkwhejydBP7nrHRCtSuzD_UlcD-C65apPD86RXqBSPJiQ1w8Kn0eD8YUDwclWBZQS9CN3xqZfiFNDk8AwWFhK4PQGP0SpV8ImbaywDoFQgwMfzRSmZ1S4JnthChnH_zAvQPSAXDnnc9N71T-DQIwT0AkJRaiCBE9DLSuEjsUAuiV2NsEwC_lTBEOv_9hd087En42s6IZGawdYVdnGaUqRieuaMn36AQBDAa-WNKgD7NFPuJVUWHEMKb9ftU4v"/>
+</div>
+<button class="text-secondary font-bold text-sm flex items-center gap-2 hover:underline decoration-dotted transition-all">
+                            Open Bundle
+                            <span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
+</button>
+</div>
+</div>
+<!-- Bundle Card 2: DevOps Catalyst -->
+<div class="glass-card rounded-lg p-8 flex flex-col group hover:shadow-[0px_20px_40px_rgba(129,236,255,0.06)] transition-all border border-outline-variant/15">
+<div class="flex justify-between items-start mb-10">
+<div>
+<span class="text-secondary font-mono text-xs uppercase tracking-widest mb-2 block">Infrastructure</span>
+<h3 class="text-2xl font-bold font-headline text-on-surface group-hover:text-primary transition-colors">DevOps Catalyst</h3>
+</div>
+<div class="h-12 w-12 rounded-md bg-surface-bright flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">settings_input_component</span>
+</div>
+</div>
+<div class="space-y-4 mb-10 flex-grow">
+<p class="text-on-surface-variant text-sm">Automate Kubernetes manifests, Helm charts, and Terraform drift detection directly from the chat.</p>
+<div class="flex flex-wrap gap-2">
+<span class="bg-surface-container-highest px-3 py-1 rounded text-[10px] font-mono border border-outline-variant/20">@mcp/k8s-lens</span>
+<span class="bg-surface-container-highest px-3 py-1 rounded text-[10px] font-mono border border-outline-variant/20">@mcp/tf-check</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-md mb-6 border-b border-primary/30">
+<div class="flex justify-between items-center mb-2">
+<span class="text-[10px] uppercase font-mono text-on-surface-variant opacity-60">Install Command</span>
+<span class="material-symbols-outlined text-xs text-on-surface-variant cursor-pointer hover:text-primary">content_copy</span>
+</div>
+<code class="text-primary-dim font-mono text-xs">claude install @infra/devops-kit</code>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-surface-container-high" data-alt="DevOps Engineer Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiiRFIwBM_LFWmHnN8TbCzpDyxm43BPqSXoW8D_js3xPcxH3VA2HD5JnF9Xv5OXvMkksgx3tEAl3KbVS-okTpqahB1Rv-rQTInT-kpZtWlyx7PosqmHCueG39cONRRa0Jgsww1gUtcQdW2IXAI3tgTembmbATEt8yMUP10P0dnffH46nUE1BrXR3qbyS1abE7cWPi7ShIfvbSTqto09_1h3wxhHRGEdaq3B2oHxdcHWtvvasl0rAXO0wkCHJWA_UB5CPWDNwhcyqr-"/>
+</div>
+<button class="text-secondary font-bold text-sm flex items-center gap-2 hover:underline decoration-dotted transition-all">
+                            Open Bundle
+                            <span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
+</button>
+</div>
+</div>
+<!-- Bundle Card 3: Neural Research -->
+<div class="glass-card rounded-lg p-8 flex flex-col group hover:shadow-[0px_20px_40px_rgba(129,236,255,0.06)] transition-all border border-outline-variant/15">
+<div class="flex justify-between items-start mb-10">
+<div>
+<span class="text-secondary font-mono text-xs uppercase tracking-widest mb-2 block">Data Science</span>
+<h3 class="text-2xl font-bold font-headline text-on-surface group-hover:text-primary transition-colors">Neural Research</h3>
+</div>
+<div class="h-12 w-12 rounded-md bg-surface-bright flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">psychology</span>
+</div>
+</div>
+<div class="space-y-4 mb-10 flex-grow">
+<p class="text-on-surface-variant text-sm">The ultimate suite for training data curation and model evaluation pipelines.</p>
+<div class="flex flex-wrap gap-2">
+<span class="bg-surface-container-highest px-3 py-1 rounded text-[10px] font-mono border border-outline-variant/20">@mcp/data-cleaner</span>
+<span class="bg-surface-container-highest px-3 py-1 rounded text-[10px] font-mono border border-outline-variant/20">@mcp/eval-matrix</span>
+<span class="bg-surface-container-highest px-3 py-1 rounded text-[10px] font-mono border border-outline-variant/20">@mcp/gpu-stat</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-md mb-6 border-b border-primary/30">
+<div class="flex justify-between items-center mb-2">
+<span class="text-[10px] uppercase font-mono text-on-surface-variant opacity-60">Install Command</span>
+<span class="material-symbols-outlined text-xs text-on-surface-variant cursor-pointer hover:text-primary">content_copy</span>
+</div>
+<code class="text-primary-dim font-mono text-xs">claude install research-bundle</code>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-surface-container-high" data-alt="Researcher Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCw4pq-sD1DeG32M_w7VS8fjPi-ntSyTtZJmeJFYIJZ5MRKQ4gO3ELcTcUV8Sa9biiY-iDy-6XrM0-nwNrTjf_SJxpGOCKr6CWt2oZkXz4kVM5bXIafLPpL3ozPeiaLglhj3MeQswG-zvpvTCA9ZEhS9Gr6g1IiCXKSF6StisxDCcu1g1ywfyI3C4Y_R4mQUu7wi1VyWBO78oxF4QbUWL0JDxR3uzaAEgOHC8mYJ51FPrHeewKvlgvYlNfWgL4rzWokleXZ1vx2Ss8R"/>
+<img class="w-8 h-8 rounded-full border-2 border-surface-container-high" data-alt="Data Scientist Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBu4yCu70zGsIAwNXcnmrGx6clTagBL9FI-t-sBXh4LrYKAfJ5z2pQkNSc05SUwcLwIYdVEdUlg2jPuGiP-YgNlzgDqp3o0ZcyfgWk_6jeiwfl4ZYVS2vXL5cX225p6U_9iAwVkV7WOJgqd0-cAIzbtVXqGXhbW37Gv5iLCcSqB6e10JQhpuxbeFZ820-yeFElaF5sduvOunTw3w_KCzQtfmwaYi8mrCZ85ynmSaN-cH0piQFoHjP6JAKbkP6jQn-Vr6Qfj7MIwC4U5"/>
+<img class="w-8 h-8 rounded-full border-2 border-surface-container-high" data-alt="AI Engineer Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSjke8yxOHlr5wuoghyr-S5ekHJBsc-1FD6bJsO0EzahAtD_bOnpeA4gMnx1IvFPRs26FTFMJre08SXoz9bbfgN32ZeSg6xTdEP1mfmXQ-gs1YJIrrm2CDlmYuEDQtivDUZBV--pTY9yVGi5pogkM1Ra-_K7tVLeT_L7Ol3AgagWZJxzTvtpTAK6a7nwjqZTVs0b7pK7F0xd1KSnx9EUSti_q98QcPcvw97OV6uz3TVeZlX1QsMIN0ACeswl0UmoDbdJJttSZIiQNY"/>
+</div>
+<button class="text-secondary font-bold text-sm flex items-center gap-2 hover:underline decoration-dotted transition-all">
+                            Open Bundle
+                            <span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
+</button>
+</div>
+</div>
+<!-- Bundle Card 4: Security Hardening -->
+<div class="glass-card rounded-lg p-8 flex flex-col group hover:shadow-[0px_20px_40px_rgba(129,236,255,0.06)] transition-all border border-outline-variant/15 md:col-span-2 xl:col-span-1">
+<div class="flex justify-between items-start mb-10">
+<div>
+<span class="text-secondary font-mono text-xs uppercase tracking-widest mb-2 block">Security</span>
+<h3 class="text-2xl font-bold font-headline text-on-surface group-hover:text-primary transition-colors">Security Hardening</h3>
+</div>
+<div class="h-12 w-12 rounded-md bg-surface-bright flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">shield_lock</span>
+</div>
+</div>
+<div class="space-y-4 mb-10 flex-grow">
+<p class="text-on-surface-variant text-sm">Audit your code for vulnerabilities, secrets leakage, and PII exposure in real-time.</p>
+<div class="flex flex-wrap gap-2">
+<span class="bg-surface-container-highest px-3 py-1 rounded text-[10px] font-mono border border-outline-variant/20">@mcp/sec-audit</span>
+<span class="bg-surface-container-highest px-3 py-1 rounded text-[10px] font-mono border border-outline-variant/20">@mcp/pii-detector</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-md mb-6 border-b border-primary/30">
+<div class="flex justify-between items-center mb-2">
+<span class="text-[10px] uppercase font-mono text-on-surface-variant opacity-60">Install Command</span>
+<span class="material-symbols-outlined text-xs text-on-surface-variant cursor-pointer hover:text-primary">content_copy</span>
+</div>
+<code class="text-primary-dim font-mono text-xs">claude install @sec/hardened-kit</code>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-[10px] font-bold text-on-secondary-container border-2 border-surface-container-high">S</div>
+</div>
+<button class="text-secondary font-bold text-sm flex items-center gap-2 hover:underline decoration-dotted transition-all">
+                            Open Bundle
+                            <span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-[#060e20] dark:bg-[#060e20] w-full border-t border-[#40485d]/15 mt-auto relative z-50">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 py-8 w-full gap-6">
+<span class="font-['JetBrains_Mono'] text-[10px] uppercase opacity-50 text-[#a3aac4]">© 2024 NEURAL_MARKETPLACE.EXE</span>
+<div class="flex gap-8">
+<a class="font-['JetBrains_Mono'] text-[10px] uppercase opacity-50 text-[#a3aac4] hover:text-[#00E5FF] underline decoration-dotted transition-colors" href="#">Docs</a>
+<a class="font-['JetBrains_Mono'] text-[10px] uppercase opacity-50 text-[#a3aac4] hover:text-[#00E5FF] underline decoration-dotted transition-colors" href="#">API</a>
+<a class="font-['JetBrains_Mono'] text-[10px] uppercase opacity-50 text-[#a3aac4] hover:text-[#00E5FF] underline decoration-dotted transition-colors" href="#">Security</a>
+<a class="font-['JetBrains_Mono'] text-[10px] uppercase opacity-50 text-[#a3aac4] hover:text-[#00E5FF] underline decoration-dotted transition-colors" href="#">Status</a>
+</div>
+</div>
+</footer>
+</body></html>
